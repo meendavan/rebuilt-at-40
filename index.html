@@ -1139,6 +1139,24 @@ input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; paddin
 .offstate > span { display: grid; gap: 4px; }
 .offlinecard[data-state="ready"] .offstate > i, .offlinecard[data-state="file"] .offstate > i { background: #3fbf7f; box-shadow: 0 0 0 4px rgba(63,191,127,.18); }
 
+/* 5.8 gym + home on one day */
+.segn { margin-left: 6px; font-size: 12px; font-weight: 700; opacity: .8; letter-spacing: 0; }
+.segn.done { color: #3fbf7f; opacity: 1; }
+.swapfor { margin: 6px 0 0; font-size: 14px; color: var(--ink2); }
+.swapfor b { color: var(--gold2); font-weight: 700; }
+.skipbtn { margin-left: auto; color: var(--muted); }
+.skippedcard { padding: 16px 18px; opacity: .78; }
+.skippedcard .skiprow { display: flex; align-items: center; gap: 14px; }
+.skippedcard .skiprow > div { flex: 1; min-width: 0; }
+.skippedcard h3 { margin: 4px 0 2px; font-size: 18px; text-decoration: line-through; text-decoration-color: rgba(238,234,227,.35); }
+.coveredlist { margin: 6px 0 20px; }
+.otherplace h2 { margin-bottom: 6px; }
+.otherplace .btn { margin-top: 12px; }
+.finishdone { display: flex; align-items: center; gap: 14px; padding: 16px; margin-bottom: 16px; border-radius: 12px; background: rgba(63,191,127,.10); border: 1px solid rgba(63,191,127,.35); }
+.finishdone .fdmark { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #3fbf7f; color: #0e1012; font-weight: 800; }
+.finishdone .fdtext { flex: 1; min-width: 0; display: grid; gap: 2px; }
+#finishDay { margin-bottom: 0; }
+
 </style>
 </head>
 <body>
@@ -1248,8 +1266,8 @@ input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; paddin
     <div class="card" id="workoutSummary"></div>
     <div id="exerciseList"></div>
     <div id="typeWeek"></div>
-    <div class="card typeexport" id="typeExport"></div>
     <div class="card" id="workoutEnd"></div>
+    <div class="card typeexport" id="typeExport"></div>
   </section>
 
   <!-- ================= PROGRAM ================= -->
@@ -1780,6 +1798,100 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
   ag('single-leg-reach', { n: 'Single-leg reach', pr: ['glutes', 'hamstrings'], se: ['gluteMed'], reps: '8/leg', cue: 'Balance on one leg, reach in front.', st: 'On one leg.', ex: ['Hinge and reach forward.', 'Return.'], ez: ['Touch a wall'], hd: ['Reach further'], al: [], q: 'single leg reach balance' });
   ag('cross-march', { n: 'Cross-body marching', m: 'time', pr: ['abs', 'hipFlexors'], se: ['obliques'], reps: '30 sec', cue: 'Elbow meets opposite knee.', st: 'Stand tall.', ex: ['Lift the knee.', 'Touch opposite elbow.', 'Alternate.'], ez: ['Slower'], hd: ['Faster'], al: [], q: 'cross body march' });
 
+  /* ================= 5.8 · MORE HOME MOVES (no weights, furniture at most) =================
+     Same-muscle home swaps for every gym lift, plus a gentle daily back-and-core routine. */
+  const H = (id, o) => X(id, Object.assign({ eq: 'bodyweight', w: 'home', m: 'bodyweight', lv: 1 }, o));
+  // Upper body
+  H('bw-chair-dip', { n: 'Chair triceps dip', t: 'isolation', g: ['triceps'], pr: ['triceps'], se: ['chestMid', 'deltFront'], img: 'triceps', lv: 2, reps: '8–15',
+    cue: 'Use a chair that cannot slide. Stop if the front of your shoulder hurts.', st: 'Sit on the front edge of a sturdy chair (back against a wall), hands beside your hips, fingers forward. Slide your hips off.',
+    ex: ['Bend your elbows straight back to about 90°.', 'Keep your back close to the chair.', 'Press up until your arms are straight.'], br: 'In on the way down, out as you push up.',
+    mi: ['Dropping too deep', 'Elbows flaring out', 'Shrugging the shoulders'], ez: ['Bend your knees more', 'Smaller range'], hd: ['Legs straight', '3-second lowering'], al: ['bw-diamond-pushup', 'bw-close-pushup'], q: 'chair dips triceps form' });
+  H('bw-towel-curl', { n: 'Towel curl (stand on a towel and pull)', m: 'time', t: 'isolation', g: ['biceps'], pr: ['biceps'], se: ['forearms'], img: 'arms', reps: '20–30 sec',
+    cue: 'Pull up on the towel as hard as you can; your foot keeps it down.', st: 'Stand on the middle of a towel, one end in each hand, palms up.',
+    ex: ['Bend your elbows to 90°.', 'Pull up hard against your foot.', 'Hold, breathing normally, then relax.'], br: 'Keep breathing; never hold your breath.',
+    mi: ['Leaning back', 'Holding your breath'], ez: ['Pull at half effort'], hd: ['Three angles: 45°, 90°, 120°, 10 s each'], al: ['bw-self-curl'], q: 'isometric towel bicep curl' });
+  H('bw-wall-lateral-hold', { n: 'Wall side-raise hold', m: 'time', t: 'isolation', g: ['shoulders'], pr: ['deltSide'], se: ['traps'], img: 'shoulders', reps: '20–30 sec/side',
+    cue: 'Press the back of your wrist into the wall as if raising your arm sideways.', st: 'Stand side-on to a wall, arm straight down by your side.',
+    ex: ['Push the back of your wrist out into the wall.', 'Shoulder stays down, away from the ear.', 'Hold, then switch sides.'], br: 'Breathe slowly through the hold.',
+    mi: ['Shrugging', 'Leaning away from the wall'], ez: ['Lighter push'], hd: ['Longer hold', 'Pike push-ups after'], al: ['bw-pike-pushup'], q: 'isometric lateral raise wall' });
+  H('table-row', { n: 'Table row (under a sturdy table)', t: 'compound', g: ['back', 'biceps'], pr: ['lats', 'midBack'], se: ['biceps', 'deltRear', 'forearms'], img: 'back', lv: 2, reps: '6–12',
+    cue: 'Only use a heavy, solid table. Test it first. Body stays straight.', st: 'Lie under a sturdy table, chest under the edge, hands gripping the edge shoulder-width apart, knees bent, feet flat.',
+    ex: ['Pull your chest up towards the table edge.', 'Squeeze your shoulder blades together.', 'Lower slowly until your arms are straight.'], br: 'Out as you pull up.',
+    mi: ['Using a light or folding table', 'Hips sagging', 'Jerking up'], ez: ['Bend your knees more', 'Floor lat pull instead'], hd: ['Legs straight', '2-second pause at the top'], al: ['bw-prone-pulldown', 'bw-reverse-snow-angel'], q: 'inverted row under table at home' });
+  H('bw-incline-pushup', { n: 'Incline push-up (hands on a table or sofa)', t: 'compound', g: ['chest', 'triceps'], pr: ['chestMid'], se: ['deltFront', 'triceps', 'abs'], img: 'chest', reps: '10–15',
+    cue: 'Easier than a floor push-up. Body in one straight line.', st: 'Hands on a sturdy table, counter or sofa arm, feet back.',
+    ex: ['Lower your chest to the edge.', 'Elbows about 45° from the body.', 'Push back up.'], br: 'In down, out up.', mi: ['Hips sagging', 'Head poking forward'],
+    ez: ['Higher surface (wall)'], hd: ['Lower surface', 'Floor push-up'], al: ['bw-pushup', 'bw-wall-pushup'], q: 'incline push up form' });
+  H('bw-knee-pushup', { n: 'Knee push-up', t: 'compound', g: ['chest', 'triceps'], pr: ['chestMid'], se: ['deltFront', 'triceps'], img: 'chest', reps: '8–15',
+    cue: 'Straight line from knees to head.', st: 'Hands under shoulders, knees on a mat.', ex: ['Lower your chest between your hands.', 'Push the floor away.'],
+    br: 'In down, out up.', mi: ['Hips bent', 'Half reps'], ez: ['Incline push-up'], hd: ['Full push-up'], al: ['bw-pushup', 'bw-incline-pushup'], q: 'knee push up proper form' });
+  H('bw-wall-pushup', { n: 'Wall push-up', t: 'compound', g: ['chest'], pr: ['chestMid'], se: ['deltFront', 'triceps'], img: 'chest', reps: '12–20',
+    cue: 'Gentlest push-up: good for warming up or sore days.', st: 'Hands on the wall at chest height, step back.', ex: ['Bend your elbows to bring your chest to the wall.', 'Push back.'],
+    br: 'In towards the wall, out as you push.', mi: ['Standing too close'], ez: ['Step closer'], hd: ['Step further back', 'Incline push-up'], al: ['bw-incline-pushup'], q: 'wall push up' });
+  // Lower body
+  H('bw-step-up', { n: 'Step-up (stair or sturdy step)', t: 'compound', g: ['quads', 'glutes'], pr: ['quads', 'glutes'], se: ['hamstrings', 'calves', 'gluteMed'], img: 'legs', lv: 2, reps: '8–12/leg',
+    cue: 'Push through the whole front foot; don’t spring off the back leg.', st: 'Face a stair or sturdy step, one foot fully on it.',
+    ex: ['Drive up through the top foot until standing tall.', 'Lower slowly with control.', 'Finish all reps, then switch legs.'], br: 'Out as you step up.',
+    mi: ['Pushing off the bottom foot', 'Knee caving in'], ez: ['Lower step', 'Hold a rail'], hd: ['Higher step', '3-second lowering'], al: ['bw-reverse-lunge', 'bw-bulgarian'], q: 'step up exercise form' });
+  H('bw-side-lunge', { n: 'Side lunge', t: 'compound', g: ['quads', 'glutes'], pr: ['quads', 'adductors'], se: ['glutes', 'gluteMed'], img: 'legs', lv: 2, reps: '8–10/side',
+    cue: 'Sit back into one hip; the other leg stays straight.', st: 'Feet wide, toes forward.', ex: ['Shift your weight to one side and bend that knee.', 'Keep the chest up.', 'Push back to the middle.'],
+    br: 'In as you lower, out as you push.', mi: ['Knee past toes caving in', 'Rounding the back'], ez: ['Smaller range'], hd: ['Pause at the bottom'], al: ['bw-squat'], q: 'side lunge form' });
+  H('bw-sumo-squat', { n: 'Wide (sumo) squat', t: 'compound', g: ['quads', 'glutes'], pr: ['quads', 'adductors', 'glutes'], se: ['hamstrings'], img: 'legs', reps: '12–20',
+    cue: 'Knees track over toes; chest tall.', st: 'Feet wider than shoulders, toes turned out.', ex: ['Sit straight down between your heels.', 'Stand up and squeeze your glutes.'],
+    br: 'In down, out up.', mi: ['Knees caving in'], ez: ['Smaller range'], hd: ['3-second lowering', '2-second pause at the bottom'], al: ['bw-squat'], q: 'bodyweight sumo squat' });
+  H('bw-clamshell', { n: 'Clamshell', t: 'isolation', g: ['glutes'], pr: ['gluteMed'], se: ['glutes'], img: 'legs', reps: '12–15/side',
+    cue: 'Hips stacked; only the top knee moves.', st: 'Lie on your side, knees bent, heels together.', ex: ['Open the top knee like a clamshell.', 'Pause, lower slowly.'],
+    br: 'Out as you open.', mi: ['Rolling the hips back'], ez: ['Smaller range'], hd: ['2-second pause'], al: ['bw-side-leg-raise'], q: 'clamshell exercise' });
+  H('bw-side-leg-raise', { n: 'Side-lying leg raise', t: 'isolation', g: ['glutes'], pr: ['gluteMed'], se: ['obliques'], img: 'legs', reps: '12–15/side',
+    cue: 'Lead with the heel; toes point forward.', st: 'Lie on your side, legs straight.', ex: ['Lift the top leg to about 45°.', 'Lower slowly.'],
+    br: 'Out as you lift.', mi: ['Rolling backwards', 'Swinging'], ez: ['Bent bottom knee'], hd: ['Pause at the top'], al: ['bw-clamshell'], q: 'side lying leg raise' });
+  H('bw-donkey-kick', { n: 'Donkey kick', t: 'isolation', g: ['glutes'], pr: ['glutes'], se: ['hamstrings', 'lowerBack'], img: 'legs', reps: '12–15/side',
+    cue: 'Push the heel to the ceiling without arching the lower back.', st: 'Hands and knees.', ex: ['Keep the knee bent and lift one foot up.', 'Squeeze the glute, lower slowly.'],
+    br: 'Out as you lift.', mi: ['Arching the back', 'Swinging'], ez: ['Smaller range'], hd: ['2-second squeeze'], al: ['bw-single-leg-bridge'], q: 'donkey kicks form' });
+  H('bw-good-morning', { n: 'Bodyweight good morning', t: 'compound', g: ['hamstrings', 'lowerback'], pr: ['hamstrings', 'lowerBack'], se: ['glutes'], img: 'back', reps: '12–15',
+    cue: 'Hinge at the hips with a flat back; stop when you feel the hamstrings.', st: 'Stand, soft knees, hands across your chest.', ex: ['Push your hips back, chest forward.', 'Back stays flat.', 'Squeeze your glutes to stand.'],
+    br: 'In as you hinge, out as you stand.', mi: ['Rounding the back', 'Going too deep'], ez: ['Smaller range'], hd: ['Single-leg hip hinge'], al: ['hip-hinge-drill', 'bw-single-leg-rdl'], q: 'bodyweight good morning exercise' });
+  // Back, core and posture (gentle, daily)
+  H('pelvic-tilt', { n: 'Pelvic tilt', t: 'core', g: ['core', 'lowerback'], pr: ['abs'], se: ['lowerBack', 'glutes'], img: 'core', cc: 'A', reps: '10–12',
+    cue: 'Gently flatten your lower back into the floor, then let it go.', st: 'On your back, knees bent, feet flat.', ex: ['Breathe out and tilt your pelvis so your lower back presses down.', 'Hold 3 seconds.', 'Relax.'],
+    br: 'Out as you tilt.', mi: ['Lifting the hips', 'Holding your breath'], ez: ['Smaller tilt'], hd: ['5-second holds'], al: ['dead-bug'], q: 'pelvic tilt exercise lower back' });
+  H('mcgill-curlup', { n: 'McGill curl-up', m: 'time', t: 'core', g: ['core', 'lowerback'], pr: ['abs'], se: ['obliques'], img: 'core', cc: 'C', lv: 2, reps: '6 × 8-sec holds',
+    cue: 'Back-friendly crunch: your lower back stays still, hands under it.', st: 'On your back, one knee bent, one leg straight, hands under your lower back.',
+    ex: ['Brace gently.', 'Lift head and shoulders a little as one unit.', 'Hold 8 seconds, lower, repeat. Switch the bent leg halfway.'], br: 'Short breaths during the hold.',
+    mi: ['Tucking the chin', 'Flattening the back'], ez: ['5-second holds'], hd: ['10-second holds', 'Elbows lifted'], al: ['dead-bug'], q: 'mcgill curl up' });
+  H('side-plank-knees', { n: 'Side plank on knees', m: 'time', t: 'core', g: ['core'], pr: ['obliques'], se: ['gluteMed', 'abs'], img: 'core', cc: 'B', reps: '15–20 sec/side',
+    cue: 'Straight line from knees to head; hips up.', st: 'Lie on your side, elbow under shoulder, knees bent.', ex: ['Lift your hips.', 'Hold, then switch sides.'],
+    br: 'Slow breathing.', mi: ['Hips sagging back'], ez: ['Shorter holds'], hd: ['Full side plank'], al: ['bw-side-plank'], q: 'modified side plank on knees' });
+  H('plank-knees', { n: 'Knee plank', m: 'time', t: 'core', g: ['core'], pr: ['abs'], se: ['deltFront', 'obliques'], img: 'core', cc: 'A', reps: '20–30 sec',
+    cue: 'Ribs down, glutes squeezed, straight from knees to head.', st: 'Forearms and knees on the floor.', ex: ['Lift into a straight line.', 'Hold.'],
+    br: 'Keep breathing.', mi: ['Sagging', 'Hips too high'], ez: ['Shorter holds'], hd: ['Full front plank'], al: ['front-plank'], q: 'knee plank' });
+  H('toe-taps', { n: 'Lying toe taps', t: 'core', g: ['core'], pr: ['abs'], se: ['hipFlexors'], img: 'core', cc: 'A', reps: '8–10/side',
+    cue: 'Lower back stays pressed down the whole time.', st: 'On your back, knees bent at 90° above your hips.', ex: ['Lower one foot to tap the floor.', 'Bring it back up.', 'Alternate.'],
+    br: 'Out as you lower.', mi: ['Back arching', 'Rushing'], ez: ['Smaller range'], hd: ['Both feet together'], al: ['dead-bug', 'reverse-crunch'], q: 'lying toe taps abs' });
+  H('heel-taps', { n: 'Heel taps (side reach)', t: 'core', g: ['core'], pr: ['obliques'], se: ['abs'], img: 'core', cc: 'B', reps: '10–15/side',
+    cue: 'Shoulders just off the floor; reach side to side.', st: 'On your back, knees bent, feet flat.', ex: ['Lift your shoulders slightly.', 'Reach one hand to the same heel.', 'Alternate sides.'],
+    br: 'Out on each reach.', mi: ['Pulling the neck'], ez: ['Smaller reach'], hd: ['Slower, 1-second pause'], al: ['standing-side-crunch'], q: 'heel taps ab exercise' });
+  H('bridge-march', { n: 'Glute bridge march', t: 'core', g: ['glutes', 'lowerback', 'core'], pr: ['glutes'], se: ['hamstrings', 'abs', 'lowerBack'], img: 'legs', cc: 'D', lv: 2, reps: '6–10/side',
+    cue: 'Hips stay level as one foot lifts.', st: 'Bridge position: back on the floor, hips up.', ex: ['Lift one foot a few centimetres.', 'Put it down, lift the other.', 'Keep the hips high and level.'],
+    br: 'Steady breathing.', mi: ['Hips dropping', 'Arching the lower back'], ez: ['Glute bridge without marching'], hd: ['2-second hold each lift'], al: ['bw-glute-bridge'], q: 'glute bridge march' });
+  H('wall-posture-hold', { n: 'Wall posture hold with chin tuck', m: 'time', t: 'mobility', g: ['mobility', 'lowerback'], pr: ['midBack', 'traps'], se: ['abs', 'rotator'], img: 'back', reps: '30–45 sec',
+    cue: 'Head, shoulder blades and bottom touch the wall; ribs down.', st: 'Stand with your back against a wall, heels a little away from it.',
+    ex: ['Gently tuck your chin so the back of your head touches the wall.', 'Shoulder blades back and down to the wall.', 'Pull your belly button in a little; breathe.'],
+    br: 'Slow breaths into your belly.', mi: ['Arching the lower back off the wall', 'Lifting the chin'], ez: ['Shorter hold'], hd: ['Add slow arm slides up the wall'], al: ['wall-slides'], q: 'wall posture exercise chin tuck' });
+  // Conditioning at home
+  H('step-jacks', { n: 'Step jacks (low-impact jumping jacks)', m: 'time', t: 'agility', g: ['cardio', 'agility'], pr: ['calves', 'deltSide'], se: ['quads', 'glutes'], img: 'cardio', reps: '30–45 sec',
+    cue: 'Step out to the side as the arms go up; no jumping needed.', st: 'Stand tall.', ex: ['Step one foot out as both arms rise.', 'Step back in as the arms lower.', 'Alternate sides.'],
+    br: 'Rhythmic breathing.', mi: ['Slouching'], ez: ['Arms to shoulder height'], hd: ['Jumping jacks'], al: ['high-knees'], q: 'low impact jumping jacks' });
+  H('step-back-burpee', { n: 'Step-back burpee (no jump)', m: 'time', t: 'agility', g: ['cardio'], pr: ['quads', 'chestMid'], se: ['abs', 'deltFront', 'glutes'], img: 'cardio', lv: 2, reps: '30 sec',
+    cue: 'Step back to a plank one foot at a time; keep it smooth.', st: 'Stand tall.', ex: ['Squat down, hands on the floor.', 'Step back to a plank, one foot then the other.', 'Step back in and stand up.'],
+    br: 'Breathe out as you stand.', mi: ['Sagging hips in the plank'], ez: ['Hands on a chair'], hd: ['Add a push-up'], al: ['mountain-climber'], q: 'step back burpee low impact' });
+  H('shadow-boxing', { n: 'Shadow boxing', m: 'time', t: 'agility', g: ['cardio', 'agility'], pr: ['deltFront', 'obliques'], se: ['calves', 'triceps'], img: 'cardio', reps: '1–2 min',
+    cue: 'Light on your feet; punches snap out and back.', st: 'Boxing stance, hands up.', ex: ['Jab, cross, hook, in easy combinations.', 'Keep moving your feet.'],
+    br: 'Breathe out with each punch.', mi: ['Locking the elbows'], ez: ['Slower'], hd: ['Faster combinations'], al: ['high-knees'], q: 'shadow boxing for beginners' });
+  H('stair-climb', { n: 'Stair climbing', m: 'cardio', t: 'cardio', g: ['cardio'], pr: ['quads', 'glutes'], se: ['calves', 'hamstrings'], img: 'cardio', reps: '5–10 min',
+    cue: 'Steady pace; use the rail if needed.', st: 'At the bottom of a staircase.', ex: ['Walk up at a steady pace.', 'Walk down slowly.', 'Repeat.'],
+    br: 'Steady breathing.', mi: ['Rushing down'], ez: ['Fewer floors'], hd: ['Two steps at a time going up'], al: ['brisk-walk'], q: 'stair climbing workout' });
+
   GB.LIBRARY = L;
 
   /* Guide categories (order shown in the Guide) */
@@ -1935,7 +2047,8 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
     core:  [1, [1, 2], 2, 2, 2, [2, 3], 1, 2, [2, 3], [2, 3], 2, 2],
     round: [2, 2, 2, 2, [2, 3], 3, [1, 2], 3, 3, 3, 3, 3],
     af:    [2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2],
-    once:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    once:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    pcore: [1, 1, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2]
   };
   const RIR_TEXT = ['4', '4', '3', '3', '2–3', '2–3', '4–5', '2–3', '2', '1–2', '2', '1–2'];
   const RIR_NUM = [4, 4, 3, 3, 3, 3, 4, 3, 2, 2, 2, 2];
@@ -2157,6 +2270,19 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
     };
   }
 
+  /* 5.8 · Daily back and core: gentle, every day, slowly harder across the 12 weeks.
+     Built for posture and a stronger, flatter middle; nothing that loads a weak lower back hard. */
+  const PCORE = {
+    A: [['pelvic-tilt', '10–12'], ['dead-bug', '6/side'], ['bird-dog', '6/side'], ['bw-glute-bridge', '12'], ['side-plank-knees', '15–20 sec/side'], ['wall-posture-hold', '30 sec']],
+    B: [['mcgill-curlup', '6 × 8-sec holds'], ['dead-bug', '8/side'], ['bird-dog', '8/side, 2-sec pause'], ['bridge-march', '6–8/side'], ['bw-side-plank', '20 sec/side'], ['wall-posture-hold', '45 sec']],
+    C: [['mcgill-curlup', '8 × 10-sec holds'], ['front-plank', '30–40 sec'], ['bird-dog', '10/side, 3-sec pause'], ['bridge-march', '8–10/side'], ['bw-side-plank', '30 sec/side'], ['superman', '10']]
+  };
+  const PCORE_SUNDAY = [['pelvic-tilt', '10'], ['dead-bug', '6/side'], ['bird-dog', '6/side'], ['wall-posture-hold', '30 sec']];
+  function pcoreFor(w, d) {
+    if (d === 6) return PCORE_SUNDAY.map(t => [t[0], 'once', t[1]]);
+    return PCORE[w <= 4 ? 'A' : w <= 8 ? 'B' : 'C'].map(t => [t[0], 'pcore', t[1]]);
+  }
+
   const WEEKS = [], DAYS = [];
   for (let w = 1; w <= 12; w++) {
     const ph = phaseFor(w);
@@ -2172,6 +2298,7 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
         dayTitle: p.title, trainingCategory: p.kind, warmup: p.warmup,
         gymWorkout: list(p.gym, 'main'), homeWorkout: list(p.home, 'main'),
         coreWorkout: { gym: list(p.core.gym, 'core'), home: list(p.core.home, 'core') },
+        postureCore: list(pcoreFor(w, d), 'pcore'),
         animalFlowWorkout: list(p.flow, 'flow'), animalFlowMinutes: p.flowMin,
         cardio: p.cardio, mobility: p.mobility, coreFocus: p.coreFocus,
         recoveryInstructions: w === 7 ? `${p.recovery} Deload week: half the sets and lighter weights.` : p.recovery
@@ -2213,23 +2340,118 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
   /* ---------- Session resolution --------------------------------------- */
   /** The exercises for a day, week and location, read from the 84-day records.
       Order: main workout, core, Animal Flow. An exercise appears once per day. */
+  /* ==========================================================================
+     5.8 · One day, two places.
+     Every gym lift has a no-equipment home swap for the same muscles. What is
+     missed or unfinished at the gym appears at home; what is done at home
+     first counts towards the gym list. Equipment-free work (daily back and
+     core, core, Animal Flow, mobility, stretching) lives in the home list.
+     Walks count in both places. Logs stay keyed week|day|exerciseId.
+     ========================================================================== */
+  const HOME_ALT = {
+    'chest-press': ['bw-pushup', 'bw-incline-pushup'], 'seated-cable-row': ['table-row', 'bw-reverse-snow-angel'], 'incline-db-press': ['bw-decline-pushup', 'bw-pike-pushup'],
+    'lat-pulldown': ['bw-prone-pulldown', 'table-row'], 'db-lateral-raise': ['bw-wall-lateral-hold', 'bw-pike-pushup'], 'cable-pushdown': ['bw-chair-dip', 'bw-diamond-pushup'],
+    'db-curl': ['bw-towel-curl', 'bw-self-curl'], 'lat-pulldown-assisted': ['bw-prone-pulldown', 'table-row'], 'incline-machine-press': ['bw-decline-pushup', 'bw-pushup'],
+    'chest-supported-row': ['table-row', 'bw-ytw'], 'machine-shoulder-press': ['bw-pike-pushup', 'bw-wall-lateral-hold'], 'face-pull': ['bw-prone-w', 'bw-reverse-snow-angel'],
+    'hammer-curl': ['bw-self-curl', 'bw-towel-curl'], 'overhead-cable-triceps': ['bw-diamond-pushup', 'bw-chair-dip'],
+    'leg-press': ['bw-squat', 'bw-sumo-squat'], 'goblet-squat': ['bw-bulgarian', 'bw-step-up'], 'leg-extension': ['bw-wall-sit', 'bw-step-up'],
+    'hip-thrust': ['bw-single-leg-bridge', 'bw-frog-pump'], 'standing-calf-raise': ['single-leg-calf-raise'], 'romanian-deadlift': ['bw-single-leg-rdl', 'bw-good-morning'],
+    'seated-leg-curl': ['bw-hamstring-walkout', 'slider-leg-curl'], 'split-squat': ['bw-reverse-lunge', 'bw-step-up'], 'glute-bridge': ['bw-single-leg-bridge', 'bw-frog-pump'],
+    'seated-calf-raise': ['single-leg-calf-raise'], 'pallof-press': ['plank-shoulder-taps', 'quadruped-taps'], 'hanging-knee-raise': ['lying-knee-tuck'], 'suitcase-hold': ['bw-side-plank'],
+    'incline-treadmill': ['brisk-walk', 'stair-climb'], 'bike-elliptical': ['brisk-walk', 'stair-climb']
+  };
+  const GEARLESS = ['bodyweight', 'mat'];
+  const needsGear = id => { const e = EX[id]; return !!e && !GEARLESS.includes(e.equip) && !(e.walk && e.where === 'both'); };   // an easy walk works anywhere
+  const logOf = (w, d, id) => { const st = GB.store && GB.store.state; return st && st.logs ? st.logs[`${w}|${d}|${id}`] || null : null; };
+  const doneOf = l => l && !l.skipped ? (l.sets || []).filter(x => x && x.done).length : 0;
+  function asItem(pr, extra) {
+    return Object.assign({
+      id: pr.exerciseId, baseId: pr.exerciseId, ex: EX[pr.exerciseId], section: pr.section, cls: pr.cls,
+      sets: pr.sets, setsMax: pr.setsMax, setsText: pr.setsText, reps: pr.reps, rirText: pr.rir,
+      rest: pr.restSeconds, restText: pr.restText, optional: pr.optional, isExtra: pr.optional, equipment: equipText(pr.exerciseId), plannedSets: pr.sets
+    }, extra || {});
+  }
+  /** Gym lifts that need equipment, each paired with its home swap. */
+  function slots(dayIdx, week) {
+    const rec = dayRecord(dayIdx, week), p = PLAN[rec.dayIndex], used = new Set();
+    return [...rec.gymWorkout, ...rec.coreWorkout.gym].filter(pr => needsGear(pr.exerciseId)).map(pr => {
+      const alt = (HOME_ALT[pr.exerciseId] || []).find(a => EX[a] && !used.has(a)) || null;
+      if (alt) used.add(alt);
+      const hp = (p.home || []).find(t => t[0] === alt);
+      const cardio = alt && EX[alt].mode === 'cardio';
+      return { gym: pr, alt, altReps: cardio ? pr.reps : (hp && hp[2]) || (alt && EX[alt].reps) || pr.reps };
+    });
+  }
+  const homeAlt = id => (HOME_ALT[id] || [])[0] || null;
+
+  /** The exercises for one place on one day. Order: GYM = lifts + walks;
+      HOME = catch-up swaps, cardio/mobility, daily back and core, core, Animal Flow.
+      Items already covered in the other place are returned in `.covered`. */
   function session(dayIdx, week, location) {
-    const rec = dayRecord(dayIdx, week), home = location === 'HOME';
-    const lists = [home ? rec.homeWorkout : rec.gymWorkout, home ? rec.coreWorkout.home : rec.coreWorkout.gym, rec.animalFlowWorkout];
-    const seen = new Set(), out = [];
-    lists.forEach(list => list.forEach(pr => {
-      if (seen.has(pr.exerciseId)) return;
-      seen.add(pr.exerciseId);
-      const ex = EX[pr.exerciseId];
-      out.push({
-        idx: out.length, id: pr.exerciseId, baseId: pr.exerciseId, ex, section: pr.section, cls: pr.cls,
-        sets: pr.sets, setsMax: pr.setsMax, setsText: pr.setsText, reps: pr.reps, rirText: pr.rir,
-        rest: pr.restSeconds, restText: pr.restText, optional: pr.optional, isAlt: home, isExtra: pr.optional,
-        equipment: equipText(pr.exerciseId)
+    const rec = dayRecord(dayIdx, week), p = PLAN[rec.dayIndex], home = location === 'HOME';
+    const w = rec.weekNumber, d = rec.dayIndex, out = [], covered = [], seen = new Set();
+    const push = it => {
+      if (!it.ex || seen.has(it.id)) return;
+      seen.add(it.id); const l = logOf(w, d, it.id);
+      it.skipped = !!(l && l.skipped); it.idx = out.length; it.isAlt = home; out.push(it);
+    };
+    const part = (it, other, n) => { if (!n) return it; it.sets = Math.max(1, it.sets - n); it.setsMax = Math.max(it.sets, it.setsMax - n); it.setsText = it.sets === it.setsMax ? String(it.sets) : `${it.sets}–${it.setsMax}`; it.partAt = other; it.partDone = n; return it; };
+    const walks = rec.gymWorkout.filter(pr => !needsGear(pr.exerciseId) && EX[pr.exerciseId] && EX[pr.exerciseId].walk);
+    const sl = slots(dayIdx, week);
+    if (!home) {
+      sl.forEach(s => {
+        const altDone = s.alt ? doneOf(logOf(w, d, s.alt)) : 0, it = asItem(s.gym, { alt: s.alt });
+        if (altDone >= s.gym.sets) { seen.add(it.id); covered.push(Object.assign(it, { coveredAt: 'home', coveredBy: s.alt })); return; }
+        push(part(it, 'home', altDone));
       });
-    }));
-    if (GB.custom) GB.custom.items(dayIdx, week, location).forEach(it => { if (!seen.has(it.id)) { seen.add(it.id); it.idx = out.length; out.push(it); } });
+      walks.forEach(pr => push(asItem(pr, { both: true })));
+    } else {
+      sl.forEach(s => {
+        if (!s.alt) return;
+        const gymDone = doneOf(logOf(w, d, s.gym.exerciseId));
+        const it = asItem(s.gym, { id: s.alt, baseId: s.alt, ex: EX[s.alt], section: 'catch', reps: s.altReps, forId: s.gym.exerciseId, equipment: equipText(s.alt), rirText: s.gym.rir });
+        if (gymDone >= s.gym.sets) { seen.add(it.id); covered.push(Object.assign(it, { coveredAt: 'gym' })); return; }
+        push(part(it, 'gym', gymDone));
+      });
+      if (p.kind !== 'Strength') {
+        rec.homeWorkout.forEach(pr => push(asItem(pr)));
+        const types = new Set(rec.homeWorkout.map(pr => (EX[pr.exerciseId] || {}).type));
+        rec.gymWorkout.filter(pr => !needsGear(pr.exerciseId) && !(EX[pr.exerciseId] || {}).walk && !types.has(EX[pr.exerciseId].type)).forEach(pr => push(asItem(pr)));
+      }
+      walks.forEach(pr => push(asItem(pr, { both: true })));
+      rec.postureCore.forEach(pr => push(asItem(pr)));
+      rec.coreWorkout.home.forEach(pr => push(asItem(pr)));
+      rec.animalFlowWorkout.forEach(pr => push(asItem(pr)));
+    }
+    if (GB.custom) GB.custom.items(dayIdx, week, location).forEach(it => { if (!seen.has(it.id)) { seen.add(it.id); const l = logOf(w, d, it.id); it.skipped = !!(l && l.skipped); it.idx = out.length; out.push(it); } });
+    out.covered = covered;
     return out;
+  }
+
+  /** Both places together, each piece of work counted once: gym lifts (with
+      their home swap's sets added), then everything else on the home list. */
+  function dayItems(dayIdx, week) {
+    const rec = dayRecord(dayIdx, week), w = rec.weekNumber, d = rec.dayIndex, items = [], seen = new Set();
+    slots(dayIdx, week).forEach(s => { const it = asItem(s.gym, { alt: s.alt, place: 'GYM' }); seen.add(it.id); if (s.alt) seen.add(s.alt); items.push(it); });
+    session(dayIdx, week, 'HOME').forEach(it => { if (it.section === 'catch' || seen.has(it.id)) return; seen.add(it.id); items.push(Object.assign({}, it, { sets: it.plannedSets != null ? it.plannedSets : it.sets, place: 'HOME' })); });
+    session(dayIdx, week, 'GYM').forEach(it => { if (seen.has(it.id)) return; seen.add(it.id); items.push(Object.assign({}, it, { place: 'GYM' })); });
+    items.forEach(it => {
+      const l = logOf(w, d, it.id), al = it.alt ? logOf(w, d, it.alt) : null;
+      it.doneHere = doneOf(l); it.doneSwap = doneOf(al);
+      it.skipped = !!(l && l.skipped) && !it.doneHere && !it.doneSwap && (!it.alt || !!(al && al.skipped));
+    });
+    return items;
+  }
+  /** Sets planned and done for the whole day (gym + home). Skipped work is left out. */
+  function dayProgress(dayIdx, week) {
+    let total = 0, done = 0, gym = 0, home = 0, skipped = 0;
+    dayItems(dayIdx, week).forEach(it => {
+      if (it.optional) return;
+      if (it.skipped) { skipped++; return; }
+      total += it.sets; done += Math.min(it.sets, it.doneHere + it.doneSwap);
+      if (it.place === 'GYM') { gym += it.doneHere; home += it.doneSwap; } else home += it.doneHere;
+    });
+    return { total, done, gym, home, skipped };
   }
 
   function equipmentFor(dayIdx, location) {
@@ -2266,7 +2488,8 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
   GB.program = {
     EX, PLAN, PHASES, PROGRAMME, WEEKS, DAYS, SETS, LEGACY_ITEMS, WARMUP, SAFETY, RIR_EXPLAIN,
     plainWeek, plainEffort, rirTarget, rirText, setsFor, setsRange, phaseFor, blockFor, dayRecord,
-    EQUIP_NAMES, EQUIP_FOR, DEFAULT_INCREMENTS, equipText, session, equipmentFor, estimateMinutes, activeFor
+    EQUIP_NAMES, EQUIP_FOR, DEFAULT_INCREMENTS, equipText, session, equipmentFor, estimateMinutes, activeFor,
+    HOME_ALT, PCORE, slots, dayItems, dayProgress, homeAlt, needsGear
   };
 })(window.GB = window.GB || {});
 
@@ -3865,32 +4088,38 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
     const dIdx = logs.length && logs[0].day != null ? +logs[0].day : weekday(date);
     const plan = GB.program.PLAN[dIdx];
     const week = weekFor(date, logs);
-    const location = (logs.find(l => l.location) || {}).location || plan.location;
-    const items = GB.program.session(dIdx, week, location);
+    const places = new Set(logs.filter(l => (l.sets || []).some(x => x && x.done)).map(l => l.location || plan.location));
+    const location = places.size > 1 ? 'GYM + HOME' : places.size ? [...places][0] : plan.location;
+    // 5.8: one day, both places. Gym lifts carry their home swap; home swaps show as their own rows.
+    const items = GB.program.dayItems(dIdx, week);
+    const swapIds = new Set(items.map(it => it.alt).filter(Boolean));
     const exercises = items.map(it => {
       const log = logs.find(l => l.exId === it.id) || logs.find(l => l.exId === it.baseId) || null;
-      const sets = log ? (log.sets || []).filter(s => s && s.done) : [];
+      const swapLog = it.alt ? logs.find(l => l.exId === it.alt) : null;
+      const swapDone = swapLog && !swapLog.skipped ? (swapLog.sets || []).filter(x => x && x.done).length : 0;
+      const sets = log && !log.skipped ? (log.sets || []).filter(s => s && s.done) : [];
       const volume = sets.reduce((a, s) => a + setVolume(it.ex, s), 0);
       const best = sets.reduce((a, s) => { const e = it.ex.mode === 'load' ? e1rm(s.weight, s.reps) : null; return e && e > a ? e : a; }, 0) || null;
       const topW = sets.reduce((a, s) => Math.max(a, n(s.weight) || 0), 0) || null;
       const reps = sets.reduce((a, s) => a + (n(it.ex.mode === 'cardio' || it.ex.mode === 'mobility' ? s.minutes : s.reps) || 0), 0);
       const planned = it.optional ? 0 : it.sets;
-      const status = sets.length === 0 ? (it.optional ? 'Optional' : 'Skipped') : sets.length < planned ? 'Cut short' : 'Done';
-      return { id: it.id, name: it.ex.name, mode: it.ex.mode, section: it.section, cls: it.cls, type: it.ex.type, optional: !!it.optional, planned, done: sets.length, sets, volume, best, topW, reps, status, notes: log ? log.notes || '' : '', rec: log && log.rec ? log.rec : null };
+      const status = log && log.skipped && !swapDone ? 'Skipped' : sets.length === 0 && swapDone ? (swapDone >= planned ? 'Done at home' : 'Part at home')
+        : sets.length === 0 ? (it.optional ? 'Optional' : 'Not done') : sets.length + swapDone < planned ? 'Cut short' : 'Done';
+      return { id: it.id, place: it.place, where: (log && (log.sets || []).some(x => x && x.done) && log.location) || '', swap: it.alt || '', name: it.ex.name, mode: it.ex.mode, section: it.section, cls: it.cls, type: it.ex.type, optional: !!it.optional, planned, done: sets.length, sets, volume, best, topW, reps, status, notes: log ? log.notes || '' : '', rec: log && log.rec ? log.rec : null };
     });
     // Logged exercises that are not in the plan for that day (e.g. extra work).
     logs.forEach(l => {
       if (exercises.some(e => e.id === l.exId)) return;
       const ex = GB.program.EX[l.exId]; if (!ex) return;
       const sets = (l.sets || []).filter(s => s && s.done); if (!sets.length) return;
-      exercises.push({ id: l.exId, name: ex.name, mode: ex.mode, planned: 0, done: sets.length, sets, volume: sets.reduce((a, s) => a + setVolume(ex, s), 0), best: null, topW: null, reps: 0, status: 'Extra', notes: l.notes || '' });
+      exercises.push({ id: l.exId, name: ex.name, mode: ex.mode, planned: 0, done: sets.length, sets, volume: sets.reduce((a, s) => a + setVolume(ex, s), 0), best: null, topW: null, reps: 0, status: swapIds.has(l.exId) ? 'Home swap' : 'Extra', place: l.location || '', where: l.location || '', notes: l.notes || '' });
     });
     const setsDone = exercises.reduce((a, e) => a + e.done, 0);
     const setsPlanned = exercises.reduce((a, e) => a + e.planned, 0);
     const today = GB.today();
     const isRest = plan.kind === 'Recovery';
     let status;
-    if (setsDone > 0) status = setsDone >= setsPlanned ? 'Trained' : 'Partly done';
+    if (rec.workoutDone || setsDone > 0) status = rec.workoutDone || setsDone >= setsPlanned ? 'Trained' : 'Partly done';
     else if (date > today) status = 'Upcoming';
     else if (date === today) status = isRest ? 'Rest day' : 'Not yet';
     else if (date < programStart()) status = 'Before start';
@@ -3935,9 +4164,9 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
     }
     const skipped = {};
     trained.forEach(d => d.exercises.forEach(e => {
-      if (e.status === 'Skipped' || e.status === 'Cut short') {
+      if (e.status === 'Skipped' || e.status === 'Not done' || e.status === 'Cut short') {
         const k = skipped[e.name] = skipped[e.name] || { name: e.name, skipped: 0, cut: 0 };
-        if (e.status === 'Skipped') k.skipped++; else k.cut++;
+        if (e.status === 'Skipped' || e.status === 'Not done') k.skipped++; else k.cut++;
       }
     }));
     const avg = (arr) => { const v = arr.filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
@@ -4013,7 +4242,7 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
     { key: 'hypertrophy', label: 'Hypertrophy', title: 'Hypertrophy (muscle building)', blurb: 'Isolation work for one muscle at a time, 10–15 reps close to the target effort.', match: e => T(e) === 'isolation' && e.section !== 'core' },
     { key: 'calisthenics', label: 'Calisthenics', title: 'Calisthenics', blurb: 'Bodyweight moves you count in reps: push-ups, squats, lunges, bridges.', match: e => MODE(e) === 'bodyweight' && ['heavy', 'compound', 'isolation'].includes(T(e)) && e.section === 'main' },
     { key: 'isometrics', label: 'Isometrics', title: 'Isometrics (holds)', blurb: 'Hold a position still for time: planks, wall sits, hollow and bear holds.', match: e => MODE(e) === 'time' },
-    { key: 'core', label: 'Core', title: 'Core and lower back', blurb: 'Abs, obliques and lower back. Stop each set before your position changes.', match: e => e.section === 'core' || T(e) === 'core' },
+    { key: 'core', label: 'Core', title: 'Core and lower back', blurb: 'Abs, obliques and lower back. Stop each set before your position changes.', match: e => e.section === 'core' || e.section === 'pcore' || T(e) === 'core' },
     { key: 'cardio', label: 'Cardio', title: 'Cardio', blurb: 'Walking, bike and elliptical. Log time, distance and incline or level.', match: e => T(e) === 'cardio' || MODE(e) === 'cardio' },
     { key: 'conditioning', label: 'Conditioning', title: 'Conditioning and Tabata', blurb: 'Circuits and intervals that get you breathing hard.', match: e => MODE(e) === 'tabata' || e.cls === 'round' },
     { key: 'flow', label: 'Animal Flow', title: 'Animal Flow', blurb: 'Ground-based movement for strength, coordination and mobility.', match: e => e.section === 'flow' || T(e) === 'flow' },
@@ -4089,7 +4318,8 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
 
   /* Style ids (see styles()) */
   const ST = { text: 0, head: 1, date: 2, int: 3, dec1: 4, title: 5, bold: 6, wrap: 7, good: 8, bad: 9, warn: 10, muted: 11, dec2: 12, sub: 13, big: 14, pct: 15, bigdec: 16 };
-  const STATUS_STYLE = { 'Trained': ST.good, 'Done': ST.good, 'Missed': ST.bad, 'Skipped': ST.bad, 'Partly done': ST.warn, 'Cut short': ST.warn, 'Rest day': ST.muted, 'Not yet': ST.muted, 'Before start': ST.muted, 'Upcoming': ST.muted, 'Extra': ST.muted };
+  const placeName = v => v === 'GYM' ? 'Gym' : v === 'HOME' ? 'Home' : v === 'GYM + HOME' ? 'Gym + home' : v || '';
+  const STATUS_STYLE = { 'Trained': ST.good, 'Done': ST.good, 'Missed': ST.bad, 'Skipped': ST.bad, 'Partly done': ST.warn, 'Cut short': ST.warn, 'Rest day': ST.muted, 'Not yet': ST.muted, 'Before start': ST.muted, 'Upcoming': ST.muted, 'Extra': ST.muted, 'Not done': ST.bad, 'Done at home': ST.good, 'Part at home': ST.warn, 'Home swap': ST.good };
 
   /* Obsidian & Ember on a warm bone page: dark header bars, ember titles, roomy rows that read well on a phone. */
   function styles() {
@@ -4255,7 +4485,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     const setRows = [hdr(['Date', 'Week', 'Session', 'Gym or home', 'Exercise', 'Set no.', 'Weight (kg)', 'Reps (or seconds)', 'Reps left in the tank (RIR)', 'Minutes', 'Distance (km)', 'Incline level', 'Machine level', 'Effort 1–10', 'Total lifted (kg)', 'Estimated 1-rep max (kg)'])];
     days.forEach(d => d.exercises.forEach(e => e.sets.forEach((s, k) => {
       const cardio = e.mode === 'cardio' || e.mode === 'mobility';
-      setRows.push([{ date: d.date }, d.week, d.title, d.location, e.name, k + 1,
+      setRows.push([{ date: d.date }, d.week, d.title, placeName(e.where || e.place || d.location), e.name, k + 1,
         cardio ? null : { v: parseFloat(s.weight) || null, s: ST.dec1 }, cardio ? null : (parseFloat(s.reps) || null), cardio ? null : (s.rir === '' || s.rir == null ? null : +s.rir),
         cardio ? (parseFloat(s.minutes) || null) : null, cardio ? (parseFloat(s.km) || null) : null, cardio ? (parseFloat(s.incline) || null) : null, cardio ? (parseFloat(s.level) || null) : null, cardio ? (parseFloat(s.rpe) || null) : null,
         { v: Math.round(I.setVolume(GB.program.EX[e.id] || { mode: e.mode }, s)) || null, s: ST.int }, { v: e.mode === 'load' ? r1(I.e1rm(s.weight, s.reps)) : null, s: ST.dec1 }]);
@@ -4263,17 +4493,17 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     sheets.push({ name: 'Workout sets', rows: setRows, freeze: 1, filter: 1, widths: [18, 7, 22, 9, 34, 6, 11, 10, 6, 9, 9, 9, 8, 6, 11, 12], heights: { 0: 22 } });
 
     /* Exercises per session */
-    const exRows = [hdr(['Date', 'Week', 'Session', 'Exercise', 'Status', 'Sets planned', 'Sets done', 'Heaviest weight (kg)', 'Total reps (or minutes)', 'Total lifted (kg)', 'Best estimated 1-rep max (kg)', 'What to do next time', 'Your notes'])];
-    days.filter(d => d.setsDone > 0).forEach(d => d.exercises.forEach(e => exRows.push([
-      { date: d.date }, d.week, d.title, e.name, status(e.status), e.planned, e.done, { v: e.topW, s: ST.dec1 }, e.reps || null, { v: Math.round(e.volume) || null, s: ST.int }, { v: r1(e.best), s: ST.dec1 },
+    const exRows = [hdr(['Date', 'Week', 'Session', 'Exercise', 'Gym or home', 'Status', 'Sets planned', 'Sets done', 'Heaviest weight (kg)', 'Total reps (or minutes)', 'Total lifted (kg)', 'Best estimated 1-rep max (kg)', 'What to do next time', 'Your notes'])];
+    days.filter(d => d.setsDone > 0 || d.exercises.some(e => e.status === 'Skipped')).forEach(d => d.exercises.forEach(e => exRows.push([
+      { date: d.date }, d.week, d.title, e.name, placeName(e.where || e.place || ''), status(e.status), e.planned, e.done, { v: e.topW, s: ST.dec1 }, e.reps || null, { v: Math.round(e.volume) || null, s: ST.int }, { v: r1(e.best), s: ST.dec1 },
       e.rec ? `${e.rec.status || ''}${e.rec.weight ? ' · ' + e.rec.weight + ' kg' : ''}`.trim() : '', { v: e.notes, s: ST.wrap }])));
-    sheets.push({ name: 'Exercises', rows: exRows, freeze: 1, filter: 1, widths: [18, 7, 22, 34, 11, 11, 10, 14, 14, 12, 16, 22, 40], heights: { 0: 32 } });
+    sheets.push({ name: 'Exercises', rows: exRows, freeze: 1, filter: 1, widths: [18, 7, 22, 34, 12, 13, 11, 10, 14, 14, 12, 16, 22, 40], heights: { 0: 32 } });
 
     /* Missed & skipped */
     const msRows = [hdr(['Date', 'Day', 'Session', 'What happened', 'Exercise', 'Sets planned', 'Sets done'])];
     days.forEach(d => {
       if (d.status === 'Missed') msRows.push([{ date: d.date }, d.dayName, d.title, status('Missed'), 'Whole session', d.setsPlanned, 0]);
-      else if (d.setsDone > 0) d.exercises.filter(e => e.status === 'Skipped' || e.status === 'Cut short').forEach(e =>
+      else if (d.setsDone > 0) d.exercises.filter(e => ['Skipped', 'Not done', 'Cut short', 'Part at home'].includes(e.status)).forEach(e =>
         msRows.push([{ date: d.date }, d.dayName, d.title, status(e.status), e.name, e.planned, e.done]));
     });
     if (msRows.length === 1) msRows.push(['Nothing missed or skipped so far. Great work!']);
@@ -5194,7 +5424,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
   GB.sessionProgress = function (c) {
     let done = 0, total = 0;
     c.items.forEach(it => {
-      if (it.optional) return;
+      if (it.optional || it.skipped) return;
       total += it.sets;
       const log = GB.store.state.logs[GB.logKey(c.week, c.day, it.id)];
       if (log) done += Math.min(it.sets, (log.sets || []).filter(s => s && s.done).length);
@@ -5310,8 +5540,10 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     const active = GB.activeDay(), isActive = active.week === c.week && active.day === c.day && c.date === GB.today();
     const dayNo = (c.week - 1) * 7 + c.day + 1;
     $('todayKicker').textContent = (isActive ? 'Today · ' : 'Viewing · ') + GB.fmtDate(c.date, { weekday: 'long', day: 'numeric', month: 'long' });
-    const mainItems = c.items.filter(i => i.section === 'main' && !i.optional);
-    const status = prog.total && prog.done >= prog.total ? ['ok', 'Done'] : prog.done ? ['part', `In progress · ${prog.done} of ${prog.total} sets`] : ['todo', 'Not started'];
+    const mainItems = c.items.filter(i => (i.section === 'main' || i.section === 'catch') && !i.optional);
+    const dp = P.dayProgress(c.day, c.week), marked = ((st.days || {})[c.date] || {}).workoutDone;
+    const where = dp.gym && dp.home ? ' · gym + home' : dp.home ? ' · home' : dp.gym ? ' · gym' : '';
+    const status = marked ? ['ok', 'Complete' + where] : dp.total && dp.done >= dp.total ? ['ok', 'Done' + where] : dp.done ? ['part', `In progress · ${dp.done} of ${dp.total} sets`] : ['todo', 'Not started'];
     const mins = P.estimateMinutes(c.day, c.week, c.location);
     $('todayHero').innerHTML = `
       ${isActive ? '' : `<div class="viewing"><span>You are looking at Week ${c.week}, ${esc(p.day)}. Your programme day is Week ${active.week}, ${esc(P.PLAN[active.day].day)}.</span><button type="button" class="btn" id="backToday">Back to today</button></div>`}
@@ -5341,16 +5573,19 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
 
     // Expandable detail sections: core, Animal Flow, cardio, mobility, recovery, muscles.
     const li = it => `<li><button type="button" class="exlink" data-guide="${esc(it.id)}"><b>${esc(it.ex.name)}</b><span>${it.setsText} × ${esc(it.reps)}${it.optional ? ' · optional' : ''}</span></button></li>`;
-    const core = c.items.filter(i => i.section === 'core');
-    const flow = c.items.filter(i => i.section === 'flow');
-    const cardio = c.items.filter(i => i.section === 'main' && (i.ex.type === 'cardio' || i.ex.type === 'agility'));
-    const mob = c.items.filter(i => i.section === 'main' && (i.ex.type === 'mobility' || i.ex.type === 'flex'));
+    // Both places together (gym list + home list), each exercise once.
+    const both = []; const seenB = new Set();
+    [...P.session(c.day, c.week, 'GYM'), ...P.session(c.day, c.week, 'HOME').filter(i => i.section !== 'catch')].forEach(i => { if (!seenB.has(i.id)) { seenB.add(i.id); both.push(i); } });
+    const core = both.filter(i => i.section === 'core' || i.section === 'pcore');
+    const flow = both.filter(i => i.section === 'flow');
+    const cardio = both.filter(i => i.section === 'main' && (i.ex.type === 'cardio' || i.ex.type === 'agility'));
+    const mob = both.filter(i => i.section === 'main' && (i.ex.type === 'mobility' || i.ex.type === 'flex'));
     const open = GB.today_.openSecs || (GB.today_.openSecs = {});
     const panel = (key, title, sub, body) => `<details class="glasspanel tsec" data-sec="${key}" ${open[key] ? 'open' : ''}><summary><span class="gpmain"><b>${esc(title)}</b><span class="tiny">${esc(sub)}</span></span><span class="gpchev" aria-hidden="true"></span></summary><div class="gpbody">${body}</div></details>`;
     const list = arr => arr.length ? `<ul class="exlist">${arr.map(li).join('')}</ul>` : '';
     $('todaySections').innerHTML =
-      panel('core', 'Today’s core', core.length ? `${rec.coreFocus} · ${core.length} exercise${core.length > 1 ? 's' : ''}` : rec.coreFocus,
-        core.length ? list(core) + '<p class="tiny">Hold a good position; end the set before your form changes.</p>' : '<p class="tiny">No core work today. Recovery comes first.</p>') +
+      panel('core', 'Today’s back and core', core.length ? `Daily back and core + ${rec.coreFocus} · ${core.length} exercises` : rec.coreFocus,
+        core.length ? list(core) + '<p class="tiny">On your home list every day: gentle, slowly harder each phase, for a stronger lower back and a flatter middle. End each set before your form changes.</p>' : '<p class="tiny">No core work today. Recovery comes first.</p>') +
       panel('flow', 'Today’s Animal Flow', `${flow.length} movements · ${rec.animalFlowMinutes}`,
         (flow.length ? list(flow) : '<p class="tiny">Today’s movements are already part of your session above.</p>') + '<p class="tiny">Warm up your wrists first. Move slowly, rest between movements and keep the technique clean.</p>') +
       panel('cardio', 'Today’s cardio', cardio.length ? cardio.map(i => i.reps).join(' + ') : 'Daily steps',
@@ -5407,8 +5642,8 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
   /** Core, Animal Flow and mobility log reps or seconds only; RIR is for the main workout. */
   function fieldsFor(ex, it) {
     let f = ex.walk ? FIELDS.walk : FIELDS[ex.mode] || FIELDS.bodyweight;
-    if (ex.noKg) f = f.filter(x => x[0] !== 'weight');
-    if (it && it.section && it.section !== 'main') f = f.filter(x => x[0] !== 'rir');
+    if (ex.noKg || (it && it.isAlt)) f = f.filter(x => x[0] !== 'weight');   // home: sets and reps only, never kilos
+    if (it && it.section && it.section !== 'main' && it.section !== 'catch') f = f.filter(x => x[0] !== 'rir');
     return f;
   }
   function rowClass(ex, it) {
@@ -5459,7 +5694,8 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       const head = it.section !== lastSec ? sectionHead(c, it.section) : '';
       lastSec = it.section;
       return head + exerciseCard(c, it, i);
-    }).join('');
+    }).join('') + coveredBlock(c) + otherPlaceCard(c);
+    if ($('toOtherPlace')) $('toOtherPlace').onclick = () => { GB.store.state.selection.location[c.day] = $('toOtherPlace').dataset.loc; GB.store.save(); render(); window.scrollTo({ top: 0 }); };
     $$('#exerciseList [data-guide]').forEach(b => b.onclick = () => GB.library.open(b.dataset.guide));
     $$('#exerciseList [data-cedit]').forEach(b => b.onclick = () => GB.custom.edit(b.dataset.cedit, { day: current.day, week: current.week, location: current.location }));
     $$('#exerciseList [data-cdel]').forEach(b => b.onclick = () => GB.custom.remove(b.dataset.cdel));
@@ -5535,9 +5771,12 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
   function sectionHead(c, sec) {
     const p = c.plan, rec = GB.program.dayRecord(c.day, c.week);
     const n = c.items.filter(i => i.section === sec).length;
-    const t = sec === 'main' ? (p.kind === 'Strength' ? 'Main workout' : p.kind === 'Cardio' ? (c.location === 'HOME' ? 'Conditioning circuit' : 'Conditioning') : 'Cardio and mobility')
+    const t = sec === 'catch' ? 'Catch up from the gym' : sec === 'pcore' ? 'Daily back and core'
+      : sec === 'main' ? (p.kind === 'Strength' ? 'Main workout' : p.kind === 'Cardio' ? (c.location === 'HOME' ? 'Conditioning circuit' : 'Conditioning') : 'Cardio and mobility')
       : sec === 'core' ? `Core · ${rec.coreFocus}` : `Animal Flow · ${rec.animalFlowMinutes}`;
-    const sub = sec === 'flow' ? 'Warm up your wrists first. Slow, controlled, rest as needed.'
+    const sub = sec === 'catch' ? 'Missed or unfinished at the gym. Same muscles, no equipment: just sets and reps.'
+      : sec === 'pcore' ? 'Every day, about 10 minutes. Gentle now, slowly harder each phase: a stronger lower back, better posture and a flatter middle.'
+      : sec === 'flow' ? 'Warm up your wrists first. Slow, controlled, rest as needed.'
       : sec === 'core' ? 'Stop each set before your position changes.'
       : p.note && c.location === 'HOME' ? p.note : `${n} ${p.kind === 'Strength' ? 'exercises' : 'activities'}`;
     return `<div class="wsec" data-sec="${sec}"><h2>${esc(t)}</h2><span class="tiny">${esc(sub)}</span></div>`;
@@ -5546,9 +5785,10 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
   function renderSummary() {
     const c = current, p = c.plan, blk = GB.program.blockFor(c.week), prog = GB.sessionProgress(c);
     const pct = prog.total ? Math.round(prog.done / prog.total * 100) : 0;
+    const placeTxt = c.location === 'GYM' ? 'at the gym' : 'at home';
     $('workoutSummary').innerHTML = `
-      <div style="margin-bottom:12px"><div class="tiny" style="margin-bottom:6px" id="wkProgText">${prog.done} of ${prog.total} sets complete</div><div class="progressbar"><i id="wkProgBar" style="transform:scaleX(${pct / 100})"></i></div></div>
-      <div class="locrow"><div class="seg" id="locationSeg" role="group" aria-label="Training location"><button type="button" data-loc="GYM" class="gym ${c.location === 'GYM' ? 'active' : ''}">GYM</button><button type="button" data-loc="HOME" class="home ${c.location === 'HOME' ? 'active' : ''}">HOME</button></div></div>
+      <div style="margin-bottom:12px"><div class="tiny" style="margin-bottom:6px" id="wkProgText">${prog.done} of ${prog.total} sets complete ${placeTxt}</div><div class="progressbar"><i id="wkProgBar" style="transform:scaleX(${pct / 100})"></i></div></div>
+      <div class="locrow"><div class="seg" id="locationSeg" role="group" aria-label="Training location"><button type="button" data-loc="GYM" class="gym ${c.location === 'GYM' ? 'active' : ''}">GYM ${segCount(c, 'GYM')}</button><button type="button" data-loc="HOME" class="home ${c.location === 'HOME' ? 'active' : ''}">HOME ${segCount(c, 'HOME')}</button></div></div>
       <div id="sessionPanel"></div>
       <details class="glasspanel aboutsess" id="aboutSession" ${aboutOpen ? 'open' : ''}><summary><span class="gpmain"><b>About this session</b><span class="tiny">Effort, phase, warm-up and tips</span></span><span class="gpchev" aria-hidden="true"></span></summary><div class="gpbody">
       <div class="pills" style="margin:0 0 10px"><span class="pill gold">${esc(p.kind)}</span><span class="pill ${c.location === 'GYM' ? 'gold' : 'teal'}">${c.location}</span><span class="pill ${c.week === 7 ? 'deload' : ''}">${esc(GB.program.phaseFor(c.week).name)}</span>${p.kind === 'Strength' ? `<span class="pill">Target ${esc(GB.program.rirText(c.week))} RIR</span>` : ''}</div>
@@ -5562,10 +5802,13 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     });
   }
 
+  function segCount(c, loc) { const n = leftIn(c, loc); return `<span class="segn ${n ? '' : 'done'}">${n ? n + ' left' : '✓'}</span>`; }
+
   function updateProgress() {
     const prog = GB.sessionProgress(current);
     const t = $('wkProgText'), b = $('wkProgBar');
-    if (t) t.textContent = `${prog.done} of ${prog.total} sets complete`;
+    if (t) t.textContent = `${prog.done} of ${prog.total} sets complete ${current.location === 'GYM' ? 'at the gym' : 'at home'}`;
+    $$('#locationSeg button').forEach(b => { const n = b.querySelector('.segn'); if (n) n.outerHTML = segCount(current, b.dataset.loc); });
     if (b) b.style.transform = `scaleX(${prog.total ? prog.done / prog.total : 0})`;
     renderEnd();
   }
@@ -5581,6 +5824,13 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
 
   function exerciseCard(c, it, i) {
     const ex = it.ex, st = GB.store.state, log = getLog(c, it, false) || { sets: [] };
+    if (it.skipped) {
+      const alt = c.location === 'GYM' && it.alt ? GB.program.EX[it.alt] : null;
+      return `<article class="card ex skippedcard" id="ex-${i}" data-ex="${esc(it.id)}">
+        <div class="skiprow"><div><div class="exnum">${i + 1} OF ${current.items.length} · SKIPPED TODAY</div><h3>${esc(ex.name)}</h3>
+        <p class="tiny">${alt ? `On your home list instead as <b>${esc(alt.name)}</b>.` : 'Skipped for today only. It stays in your plan for next time.'}</p></div>
+        <button type="button" class="btn" data-act="unskip" data-i="${i}">Undo</button></div></article>`;
+    }
     const key = GB.logKey(c.week, c.day, it.id);
     const rec = GB.progression.recommend({ exId: it.id, ex, reps: it.reps, sets: it.sets, rirTarget: c.rir, key, date: c.date });
     const prev = rec.prev;
@@ -5632,9 +5882,10 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
           <div class="customrow"><span class="pill gold">My exercise</span>${it.ex.video ? `<a class="linkbtn" href="${esc(it.ex.video)}" target="_blank" rel="noopener noreferrer">▶ My YouTube video</a>` : ''}<button type="button" class="linkbtn" data-cedit="${esc(it.id)}">Edit</button><button type="button" class="linkbtn danger" data-cdel="${esc(it.id)}">Remove</button></div>` : ''}`;
     return `<article class="card ex" id="ex-${i}" data-ex="${esc(it.id)}">
       <div class="exhead">
-        <div class="exnum">${i + 1} OF ${current.items.length}${it.optional ? ' · OPTIONAL' : it.isAlt && it.section === 'main' ? ' · HOME, NO EQUIPMENT' : ''}</div>
+        <div class="exnum">${i + 1} OF ${current.items.length}${it.optional ? ' · OPTIONAL' : it.isAlt && (it.section === 'main' || it.section === 'catch') ? ' · HOME, NO EQUIPMENT' : ''}</div>
         <h3>${esc(ex.name)}</h3>
         <p class="target">${esc(ml.pri.join(', '))}</p>
+        ${swapLine(it)}
         <div class="pills"><span class="pill gold">${esc(it.setsText)} ${ex.mode === 'tabata' ? 'block' : it.cls === 'round' || it.cls === 'af' ? 'round' : 'set'}${it.setsMax > 1 ? 's' : ''}</span><span class="pill gold">${esc(it.reps)}</span>${it.rirText ? `<span class="pill">RIR ${esc(it.rirText)}</span>` : ''}${restTxt ? `<span class="pill">${esc(restTxt)}</span>` : ''}</div>
       </div>
       ${compact ? '' : illus}
@@ -5646,7 +5897,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
         ${prev || !compact ? `<div class="prev"><b>Previous session</b>${prev ? `${esc(GB.progression.fmtSets(prev, ex.mode))} <span class="tiny">· week ${prev.week}, ${esc(GB.fmtDate(prev.date))}</span>` : '<span class="tiny">No previous record for this exercise yet.</span>'}</div>` : ''}
         ${showRec ? recBox : ''}
         <div class="sets">${header}${setRows}</div>
-        <div class="btnrow" style="margin-top:4px"><button type="button" class="linkbtn" data-act="add-set" data-i="${i}">+ Add set</button>${rows > it.sets ? `<button type="button" class="linkbtn danger" data-act="remove-set" data-i="${i}">Remove extra set</button>` : ''}</div>
+        <div class="btnrow" style="margin-top:4px"><button type="button" class="linkbtn" data-act="add-set" data-i="${i}">+ Add set</button>${rows > it.sets ? `<button type="button" class="linkbtn danger" data-act="remove-set" data-i="${i}">Remove extra set</button>` : ''}${(log.sets || []).some(x => x && x.done) ? '' : `<button type="button" class="linkbtn skipbtn" data-act="skip" data-i="${i}">Skip today</button>`}</div>
         <div class="exfoot">
           <button type="button" class="btn primary block" data-act="save" data-i="${i}">Save exercise</button>
           <div class="savedmsg" id="saved-${i}">${log.savedAt ? 'Saved · ' + esc(new Date(log.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) : ''}</div>
@@ -5662,6 +5913,41 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       </div>
     </article>`;
   }
+
+  /** "Home swap for …" / "1 set already done at home" line on a card. */
+  function swapLine(it) {
+    const EX = GB.program.EX, pl = n => `${n} set${n > 1 ? 's' : ''}`;
+    if (it.section === 'catch' && it.forId) {
+      return `<p class="swapfor">Home swap for <b>${esc((EX[it.forId] || {}).name || '')}</b>${it.partAt === 'gym' ? ` · ${pl(it.partDone)} already done at the gym` : ''}</p>`;
+    }
+    if (it.partAt === 'home' && it.alt) return `<p class="swapfor">${pl(it.partDone)} already done at home (${esc((EX[it.alt] || {}).name || '')})</p>`;
+    if (it.both) return `<p class="swapfor">Counts at the gym or at home</p>`;
+    return '';
+  }
+  /** Exercises already covered in the other place today. */
+  function coveredBlock(c) {
+    const cov = c.items.covered || [];
+    if (!cov.length) return '';
+    const EX = GB.program.EX, other = c.location === 'GYM' ? 'home' : 'the gym';
+    return `<details class="glasspanel coveredlist"><summary><span class="gpmain"><b>Already done at ${other} · ${cov.length}</b><span class="tiny">Counted for today. Nothing more to do here.</span></span><span class="gpchev" aria-hidden="true"></span></summary>
+      <div class="gpbody"><ul class="exlist">${cov.map(it => `<li><button type="button" class="exlink" data-guide="${esc(it.id)}"><b>✓ ${esc(it.ex.name)}</b><span>${c.location === 'GYM' ? 'done at home as ' + esc((EX[it.coveredBy] || {}).name || '') : 'done at the gym as ' + esc((EX[it.forId] || {}).name || '')}</span></button></li>`).join('')}</ul></div></details>`;
+  }
+  /** At the gym: a pointer to what is waiting on the home list. */
+  function otherPlaceCard(c) {
+    const other = c.location === 'GYM' ? 'HOME' : 'GYM';
+    const list = GB.program.session(c.day, c.week, other).filter(it => !it.skipped && !it.optional && !doneAll(c, it));
+    if (!list.length) return '';
+    if (other === 'HOME') {
+      const catchN = list.filter(i => i.section === 'catch').length, rest = list.length - catchN;
+      return `<div class="card otherplace"><h2>Also today, at home</h2><p class="tiny">${rest ? `${rest} equipment-free moves: daily back and core, core, Animal Flow${GB.program.PLAN[c.day].kind === 'Strength' ? '' : ', mobility and stretching'}.` : ''}${catchN ? ` ${catchN} home swap${catchN > 1 ? 's' : ''} for gym exercises not finished yet.` : ''} No weights needed.</p>
+        <button type="button" class="btn block" id="toOtherPlace" data-loc="HOME">Open the home list</button></div>`;
+    }
+    return `<div class="card otherplace"><h2>Still on the gym list</h2><p class="tiny">${list.length} exercise${list.length > 1 ? 's' : ''} that need equipment. Anything you finish here first is taken off the gym list.</p>
+      <button type="button" class="btn block" id="toOtherPlace" data-loc="GYM">Open the gym list</button></div>`;
+  }
+  function doneAll(c, it) { const l = GB.store.state.logs[GB.logKey(c.week, c.day, it.id)]; return !!l && (l.sets || []).filter(x => x && x.done).length >= it.sets; }
+  /** Exercises still to do in one place (not done, not skipped). */
+  function leftIn(c, loc) { return GB.program.session(c.day, c.week, loc).filter(it => !it.skipped && !it.optional && !doneAll(c, it)).length; }
 
   function placeholderFor(c, it, rec, log, n, f) {
     const key = f[0];
@@ -5796,10 +6082,24 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       $('toProgress').onclick = () => { GB.showTab('progress'); GB.progressUI.showSub('strength'); };
       $('toSummary').onclick = () => { GB.summary.setDate(c.date); GB.showTab('progress'); GB.progressUI.showSub('summary'); };
     }
-    $('workoutEnd').innerHTML = `<button type="button" class="btn block addcustom" id="addCustom">+ Add exercise</button>
+    const dayRec = (GB.store.state.days || {})[c.date] || {}, marked = !!dayRec.workoutDone;
+    const dp = GB.program.dayProgress(c.day, c.week);
+    $('workoutEnd').innerHTML = `${marked
+      ? `<div class="finishdone"><span class="fdmark">✓</span><span class="fdtext"><b>Workout marked complete</b><span class="tiny">${dayRec.workoutDoneAt ? 'at ' + esc(new Date(dayRec.workoutDoneAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) + ' · ' : ''}${dp.done} of ${dp.total} sets today (gym ${dp.gym} · home ${dp.home})</span></span><button type="button" class="btn" id="unfinishDay">Undo</button></div>`
+      : `<button type="button" class="btn primary block big" id="finishDay">Mark workout complete</button>
+         <p class="tiny" style="margin:8px 2px 16px">Done for today, even with exercises left? This marks the day complete. Anything not logged stays in your history as not done.</p>`}
+      <button type="button" class="btn block addcustom" id="addCustom">+ Add exercise</button>
       <div class="row" style="align-items:center"><div><b>${prog.done} of ${prog.total} sets done</b><div class="tiny">${Math.round(volume).toLocaleString()} kg volume</div></div>
       <button type="button" class="btn" id="toTopSummary">Summary ↑</button></div>`;
     $('addCustom').onclick = () => GB.custom.add({ day: c.day, week: c.week, location: c.location });
+    const setDone = v => {
+      const days = GB.store.state.days = GB.store.state.days || {}, r = days[c.date] = days[c.date] || {};
+      if (v) { r.workoutDone = true; r.workoutDoneAt = new Date().toISOString(); } else { delete r.workoutDone; delete r.workoutDoneAt; }
+      GB.store.save(); renderEnd(); GB.emit('day-changed');
+      GB.toast(v ? 'Workout marked complete. Well done.' : 'Marked as not finished');
+    };
+    if ($('finishDay')) $('finishDay').onclick = () => setDone(true);
+    if ($('unfinishDay')) $('unfinishDay').onclick = () => setDone(false);
     $('toTopSummary').onclick = () => {
       sessionOpen = true; renderEnd();
       $('workoutSummary').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -5891,6 +6191,14 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
         for (let k = 0; k < rows; k++) { log.sets[k] = log.sets[k] || {}; if (!log.sets[k].done) log.sets[k].weight = String(GB.fmtNum(rec.weight, 2)); }
       }
       GB.store.save(); rerenderCard(i);
+      return;
+    }
+    if (act === 'skip' || act === 'unskip') {
+      const log = getLog(current, it, true);
+      log.location = log.location || current.location; log.date = log.date || current.date;
+      if (act === 'skip') log.skipped = true; else delete log.skipped;
+      GB.store.save(); render();
+      GB.toast(act === 'unskip' ? 'Back on today’s list' : current.location === 'GYM' && it.alt ? 'Skipped here. Its home swap is waiting on your home list.' : 'Skipped for today only');
       return;
     }
     if (act === 'video') { videoSheet(it, i); return; }
@@ -5993,15 +6301,12 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
   /** Status of one programme day: done gym/home, partly, missed, rest, upcoming. */
   function dayStatus(w, d) {
     const date = dateFor(w, d), today = GB.today();
-    const st = GB.store.state, logs = Object.values(st.logs || {}).filter(l => l && +l.week === w && +l.day === d && (l.sets || []).some(s => s && s.done));
-    const plan = P().PLAN[d];
-    if (logs.length) {
-      const loc = (logs.find(l => l.location) || {}).location || plan.location;
-      const items = P().session(d, w, loc).filter(i => !i.optional);
-      const total = items.reduce((a, i) => a + i.sets, 0);
-      const done = items.reduce((a, i) => { const l = st.logs[GB.logKey(w, d, i.id)]; return a + (l ? Math.min(i.sets, (l.sets || []).filter(s => s && s.done).length) : 0); }, 0);
-      const where = loc === 'HOME' ? 'home' : 'gym';
-      return done >= total ? { cls: 'ok', text: `Done · ${where}`, loc } : { cls: 'part', text: `Partly done · ${where}`, loc };
+    const st = GB.store.state, plan = P().PLAN[d];
+    const dp = P().dayProgress(d, w), marked = ((st.days || {})[date] || {}).workoutDone;
+    if (marked || dp.done) {
+      const where = dp.gym && dp.home ? 'gym + home' : dp.home ? 'home' : 'gym';
+      const loc = dp.home && !dp.gym ? 'HOME' : 'GYM';
+      return marked || dp.done >= dp.total ? { cls: 'ok', text: `Done · ${where}`, loc } : { cls: 'part', text: `Partly done · ${where}`, loc };
     }
     if (date > today) return { cls: 'future', text: 'Upcoming' };
     if (date === today) return { cls: 'todayd', text: 'Today' };
@@ -6057,7 +6362,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
 
   /* ---------- weekly template ---------- */
   function dayTemplate(p, i) {
-    const gym = P().session(i, 5, 'GYM').filter(x => x.section === 'main'), home = P().session(i, 5, 'HOME').filter(x => x.section === 'main');
+    const gym = P().session(i, 5, 'GYM').filter(x => x.section === 'main'), home = P().session(i, 5, 'HOME').filter(x => x.section === 'main' || x.section === 'catch');
     const rec = P().dayRecord(i, 5), name = x => P().EX[x.exerciseId].name;
     const core = rec.coreWorkout.gym.map(name), coreH = rec.coreWorkout.home.map(name);
     const row = it => `<li><button type="button" class="exlink" data-guide="${esc(it.id)}"><b>${esc(it.ex.name)}</b><span>${esc(it.reps)}${it.optional ? ' · optional' : ''}</span></button></li>`;
