@@ -1133,6 +1133,12 @@ details.aboutsess .gpbody > *:last-child { margin-bottom: 0; }
 input[type="date"] { padding-left: 12px; padding-right: 8px; font-size: 16px; font-variant-numeric: tabular-nums; }
 input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; padding: 0; }
 
+/* 5.7.2 offline readiness */
+.offstate { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 12px; background: var(--surface3); border: 1px solid var(--line); }
+.offstate > i { flex: none; width: 12px; height: 12px; margin-top: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(238,122,46,.18); }
+.offstate > span { display: grid; gap: 4px; }
+.offlinecard[data-state="ready"] .offstate > i, .offlinecard[data-state="file"] .offstate > i { background: #3fbf7f; box-shadow: 0 0 0 4px rgba(63,191,127,.18); }
+
 </style>
 </head>
 <body>
@@ -6432,6 +6438,10 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
         <button type="button" class="btn primary block" id="pSave">Save personal details</button>
         <button type="button" class="btn block" id="pSetup" style="margin-top:10px">Update profile step by step</button>
       </div>
+      <div class="card offlinecard" id="offlineCard"><h2>Using the app with no internet</h2>
+        <div class="offstate" id="offState"><i></i><span><b id="offTitle">Checking…</b><span class="tiny" id="offText"></span></span></div>
+        <p class="tiny" style="margin:12px 0 0">Check this line is green at home before you leave for the gym. Updates download quietly whenever you have internet.</p>
+      </div>
       <div class="card" id="reportCard"><h2>Daily email report</h2>
         <p class="tiny">Each evening the app gets your report ready: the date, a short summary of the day and the complete Excel file attached. One tap hands it to your mail app, so nothing goes through anyone else’s server.</p>
         <label for="rEmail">Your email address</label>
@@ -6478,6 +6488,9 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       $('rMsg').textContent = v ? `Saved. Your report will be ready each evening from ${s.reportHour != null ? s.reportHour : 18}:00.` : 'Email removed. No evening reminder.';
       GB.toast(v ? 'Email saved' : 'Email removed');
     };
+    const offPaint = st => { const c = $('offlineCard'); if (!c) return; const t = GB.offlineText(st) || GB.offlineText('pending'); c.dataset.state = st; $('offTitle').textContent = t[0]; $('offText').textContent = t[1]; };
+    if (GB.offlineStatus) GB.offlineStatus().then(offPaint);
+    if (!GB._offSub) { GB._offSub = true; GB.on && GB.on('offline-status', st => offPaint(st)); }
     $('rSend').onclick = () => {
       const v = $('rEmail').value.trim();
       if (v && v !== (s.reportEmail || '') && !GB.report.setEmail(v)) { $('rMsg').textContent = 'That email address doesn’t look right.'; return; }
@@ -7816,6 +7829,32 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {});
     if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg);
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* optional */ }
+  }
+
+  // Is the app stored on this phone so it opens with no internet (or with the website blocked)?
+  GB.offlineStatus = async () => {
+    if (location.protocol === 'file:') return 'file';
+    if (!('serviceWorker' in navigator) || !window.caches) return 'unsupported';
+    try {
+      const ctl = navigator.serviceWorker.controller;
+      const hit = await caches.match('./index.html', { ignoreSearch: true });
+      return ctl && hit ? 'ready' : 'pending';
+    } catch (e) { return 'pending'; }
+  };
+  GB.offlineText = st => ({
+    file: ['Ready without internet', 'This copy is a file on your phone, so it never needs the internet.'],
+    ready: ['Ready without internet', 'The app is stored on this phone. It opens at the gym with no internet, even if the website is blocked there.'],
+    pending: ['Not stored yet', 'Open the app once more while you have internet, wait 10 seconds, then close and reopen it. This line turns green when it is ready.'],
+    unsupported: ['Needs Chrome', 'Open the app in Chrome so it can be stored for offline use.']
+  })[st];
+  async function offlineCheck() {
+    const st = await GB.offlineStatus(); GB.emit('offline-status', st);
+    const set = GB.store && GB.store.state && GB.store.state.settings;
+    if (st === 'ready' && set && !set.offlineToldReady) { set.offlineToldReady = true; GB.store.save(); GB.toast('Stored on this phone: works with no internet'); }
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => setTimeout(offlineCheck, 800));
+    if (navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(() => setTimeout(offlineCheck, 1500)).catch(() => {});
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
