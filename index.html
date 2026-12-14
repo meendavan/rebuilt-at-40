@@ -1092,6 +1092,47 @@ details.glasspanel > summary, details.tech > summary, details.acc > summary { mi
 .customrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; }
 .linkbtn.danger { color: var(--bad); }
 
+
+/* ==========================================================================
+   5.7.1 Labels above time boxes, "Now" inside the box, nothing spills out,
+   and every button is a rounded rectangle (glass kept).
+   ========================================================================== */
+.timerow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tf { min-width: 0; }
+.tf label { display: block; margin: 0 0 8px; color: var(--ink2); font-size: 15px; font-weight: 650; }
+.timefield { position: relative; display: block; min-width: 0; width: 100%; }
+.timefield input[type="time"] {
+  display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box;
+  -webkit-appearance: none; appearance: none; min-height: 56px; padding: 0 62px 0 14px; text-align: left; font-variant-numeric: tabular-nums;
+}
+.timefield input[type="time"]::-webkit-date-and-time-value { text-align: left; }
+.timefield input[type="time"]::-webkit-calendar-picker-indicator { display: none; }
+.timefield .btn.now {
+  position: absolute; top: 7px; right: 7px; bottom: 7px; min-height: 0; height: auto; width: 48px; padding: 0;
+  border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: .01em;
+}
+@media (max-width: 400px) { .timefield { grid-template-columns: none; } .timefield .btn.now { min-height: 0; } .timerow { gap: 10px; } }
+.timeblock .timerow + .seg { margin-top: 14px; }
+input, select, textarea { max-width: 100%; box-sizing: border-box; }
+input[type="date"], input[type="time"] { min-width: 0; }
+
+/* Workout: compact top section */
+#workoutSummary .locrow { margin: 0 0 12px; }
+details.aboutsess { margin: 12px 0 0; }
+details.aboutsess .gpbody > *:last-child { margin-bottom: 0; }
+
+/* Rectangular buttons everywhere, same glass */
+.btn, .chip, .tchip, .hchips button, .seg, .seg button, .tabs, .tabs button,
+#progressNav, #guideSeg, #progressNav button, #guideSeg button, .pill, .statuspill { border-radius: 12px; }
+.seg button, .tabs button, #progressNav button, #guideSeg button { border-radius: 9px; }
+.btn.small, .linkbtn.btn { border-radius: 10px; }
+.obfoot .btn.big { border-radius: 14px; }
+.tchip i, .daycard .avail i { border-radius: 6px; }
+@media (max-width: 379px) { .timerow { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+@media (max-width: 559px) { .timerow { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+input[type="date"] { padding-left: 12px; padding-right: 8px; font-size: 16px; font-variant-numeric: tabular-nums; }
+input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; padding: 0; }
+
 </style>
 </head>
 <body>
@@ -1137,16 +1178,16 @@ details.glasspanel > summary, details.tech > summary, details.acc > summary { mi
       <div class="times">
         <div class="timeblock">
           <div class="timehead"><b>Workout</b><span class="tiny" id="workoutDur"></span></div>
-          <div class="row">
-            <div><label for="tWorkoutStart">Start time</label><div class="timefield"><input type="time" id="tWorkoutStart" data-time="workoutStart"><button type="button" class="btn now" data-now="workoutStart" aria-label="Set workout start to now">Now</button></div></div>
-            <div><label for="tWorkoutEnd">End time</label><div class="timefield"><input type="time" id="tWorkoutEnd" data-time="workoutEnd"><button type="button" class="btn now" data-now="workoutEnd" aria-label="Set workout end to now">Now</button></div></div>
+          <div class="row timerow">
+            <div class="tf"><label for="tWorkoutStart">Start time</label><div class="timefield"><input type="time" id="tWorkoutStart" data-time="workoutStart"><button type="button" class="btn now" data-now="workoutStart" aria-label="Set workout start to now">Now</button></div></div>
+            <div class="tf"><label for="tWorkoutEnd">End time</label><div class="timefield"><input type="time" id="tWorkoutEnd" data-time="workoutEnd"><button type="button" class="btn now" data-now="workoutEnd" aria-label="Set workout end to now">Now</button></div></div>
           </div>
         </div>
         <div class="timeblock">
           <div class="timehead"><b>Sauna</b><span class="tiny" id="saunaDur"></span></div>
-          <div class="row">
-            <div><label for="tSaunaStart">Start time</label><div class="timefield"><input type="time" id="tSaunaStart" data-time="saunaStart"><button type="button" class="btn now" data-now="saunaStart" aria-label="Set sauna start to now">Now</button></div></div>
-            <div><label for="tSaunaEnd">End time</label><div class="timefield"><input type="time" id="tSaunaEnd" data-time="saunaEnd"><button type="button" class="btn now" data-now="saunaEnd" aria-label="Set sauna end to now">Now</button></div></div>
+          <div class="row timerow">
+            <div class="tf"><label for="tSaunaStart">Start time</label><div class="timefield"><input type="time" id="tSaunaStart" data-time="saunaStart"><button type="button" class="btn now" data-now="saunaStart" aria-label="Set sauna start to now">Now</button></div></div>
+            <div class="tf"><label for="tSaunaEnd">End time</label><div class="timefield"><input type="time" id="tSaunaEnd" data-time="saunaEnd"><button type="button" class="btn now" data-now="saunaEnd" aria-label="Set sauna end to now">Now</button></div></div>
           </div>
         </div>
       </div>
@@ -1171,10 +1212,7 @@ details.glasspanel > summary, details.tech > summary, details.acc > summary { mi
       <p class="tiny" style="margin-top:-6px">Last night: when you went to bed and when you woke up today.</p>
       <div class="timeblock" style="margin-top:4px">
         <div class="timehead"><b>Sleep</b><span class="tiny" id="sleepDur"></span></div>
-        <div class="times2">
-          <label class="timefield">Went to bed<input type="time" id="tSleepBed" data-time="sleepBed"></label>
-          <label class="timefield">Woke up<input type="time" id="tSleepWake" data-time="sleepWake"></label>
-        </div>
+        <div class="row timerow"><div class="tf"><label for="tSleepBed">Went to bed at</label><div class="timefield"><input type="time" id="tSleepBed" data-time="sleepBed"><button type="button" class="btn now" data-now="sleepBed" aria-label="Set bedtime to now">Now</button></div></div><div class="tf"><label for="tSleepWake">Woke up at</label><div class="timefield"><input type="time" id="tSleepWake" data-time="sleepWake"><button type="button" class="btn now" data-now="sleepWake" aria-label="Set wake-up time to now">Now</button></div></div></div>
         <div class="seg sleepq" id="sleepQuality" role="group" aria-label="How well did you sleep">
           <button type="button" data-q="Poor">Poor</button><button type="button" data-q="OK">OK</button><button type="button" data-q="Good">Good</button><button type="button" data-q="Great">Great</button>
         </div>
@@ -5504,13 +5542,15 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     const pct = prog.total ? Math.round(prog.done / prog.total * 100) : 0;
     $('workoutSummary').innerHTML = `
       <div style="margin-bottom:12px"><div class="tiny" style="margin-bottom:6px" id="wkProgText">${prog.done} of ${prog.total} sets complete</div><div class="progressbar"><i id="wkProgBar" style="transform:scaleX(${pct / 100})"></i></div></div>
-      <div id="sessionPanel"></div>
-      <div class="pills" style="margin:14px 0 10px"><span class="pill gold">${esc(p.kind)}</span><span class="pill ${c.location === 'GYM' ? 'gold' : 'teal'}">${c.location}</span><span class="pill ${c.week === 7 ? 'deload' : ''}">${esc(GB.program.phaseFor(c.week).name)}</span>${p.kind === 'Strength' ? `<span class="pill">Target ${esc(GB.program.rirText(c.week))} RIR</span>` : ''}</div>
       <div class="locrow"><div class="seg" id="locationSeg" role="group" aria-label="Training location"><button type="button" data-loc="GYM" class="gym ${c.location === 'GYM' ? 'active' : ''}">GYM</button><button type="button" data-loc="HOME" class="home ${c.location === 'HOME' ? 'active' : ''}">HOME</button></div></div>
+      <div id="sessionPanel"></div>
+      <details class="glasspanel aboutsess" id="aboutSession" ${aboutOpen ? 'open' : ''}><summary><span class="gpmain"><b>About this session</b><span class="tiny">Effort, phase, warm-up and tips</span></span><span class="gpchev" aria-hidden="true"></span></summary><div class="gpbody">
+      <div class="pills" style="margin:0 0 10px"><span class="pill gold">${esc(p.kind)}</span><span class="pill ${c.location === 'GYM' ? 'gold' : 'teal'}">${c.location}</span><span class="pill ${c.week === 7 ? 'deload' : ''}">${esc(GB.program.phaseFor(c.week).name)}</span>${p.kind === 'Strength' ? `<span class="pill">Target ${esc(GB.program.rirText(c.week))} RIR</span>` : ''}</div>
       <p class="cue" style="margin-top:12px">${esc(p.intent)}</p>
       <p class="tiny"><b>${esc(blk[0])}:</b> ${esc(blk[1])}</p>
       ${p.warmup ? `<details class="glasspanel warmup"><summary><span class="gpmain"><b>Warm-up · 5–8 min</b><span class="tiny">Not logged. Warm-up sets never count as working sets.</span></span><span class="gpchev" aria-hidden="true"></span></summary><div class="gpbody"><ol class="warm">${GB.program.WARMUP.map(w => `<li><b>${esc(w[0])}</b> · ${esc(w[1])}</li>`).join('')}</ol></div></details>` : ''}
-      ${c.location === 'HOME' ? `<p class="tiny">HOME: no weights or machines. Count reps or seconds instead of kilos. If a move is too easy for the target effort, use the harder version in its guide.</p>` : ''}`;
+      ${c.location === 'HOME' ? `<p class="tiny">HOME: no weights or machines. Count reps or seconds instead of kilos. If a move is too easy for the target effort, use the harder version in its guide.</p>` : ''}</div></details>`;
+    $('aboutSession').addEventListener('toggle', e => { aboutOpen = e.target.open; });
     GB.$$('#locationSeg button').forEach(b => b.onclick = () => {
       GB.store.state.selection.location[c.day] = b.dataset.loc; GB.store.save(); render();
     });
@@ -5714,7 +5754,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
   }
   GB.timer.onRender(paintTimer);
 
-  let sessionOpen = false;
+  let sessionOpen = false, aboutOpen = false;
   function renderEnd() {
     const c = current; if (!c) return;
     const prog = GB.sessionProgress(c);
