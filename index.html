@@ -1157,6 +1157,200 @@ input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; paddin
 .finishdone .fdtext { flex: 1; min-width: 0; display: grid; gap: 2px; }
 #finishDay { margin-bottom: 0; }
 
+/* ==========================================================================
+   5.9 Premium coaching layer
+   ========================================================================== */
+:root { --tabh: 64px; }
+/* Bottom tab bar: icons + labels, thumb reach */
+.tabs.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; margin: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+  padding: 6px max(8px, calc((100vw - 760px) / 2)) calc(6px + env(safe-area-inset-bottom));
+  border-radius: 0; box-shadow: 0 -10px 28px rgba(0, 0, 0, .38);
+  background: rgba(14, 16, 18, .88); -webkit-backdrop-filter: saturate(160%) blur(22px); backdrop-filter: saturate(160%) blur(22px);
+  border-top: 1px solid #23282d;
+}
+.tabs.tabbar button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 52px; padding: 4px 0 2px; border-radius: 12px;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  color: var(--slate) !important; font-size: 11.5px; font-weight: 650; letter-spacing: .02em; text-transform: none;
+}
+.tabs.tabbar button::before { display: none; }
+.tabs.tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out); }
+.tabs.tabbar button.active { color: #ffb178 !important; }
+.tabs.tabbar button.active svg { stroke-width: 2.1; transform: translateY(-1px); filter: drop-shadow(0 0 8px rgba(240, 135, 58, .45)); }
+.tabs.tabbar button:active svg { transform: scale(.9); }
+main { padding-bottom: calc(var(--tabh) + 40px + env(safe-area-inset-bottom)); }
+.toast { bottom: calc(var(--tabh) + 16px + env(safe-area-inset-bottom)); }
+
+/* Header: settings gear, slims down on scroll */
+.headright { display: flex; align-items: center; gap: 10px; }
+.iconbtn { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border-radius: 12px; color: var(--ink2);
+  background: var(--glass-fill); border: 1px solid var(--glass-edge); box-shadow: var(--glass-rim), var(--glass-lift); transition: transform var(--press) var(--ease-out); }
+.iconbtn:active { transform: scale(.94); }
+.iconbtn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.apphead .headin { padding-top: 12px; transition: padding 220ms var(--ease-out); }
+.apphead .brandrow { padding-bottom: 12px; transition: padding 220ms var(--ease-out); }
+.brand { transition: transform 220ms var(--ease-out); transform-origin: left center; }
+body.slimhead .apphead .headin { padding-top: 6px; }
+body.slimhead .apphead .brandrow { padding-bottom: 6px; }
+body.slimhead .brand { transform: scale(.82); }
+body.slimhead .savestate { font-size: 0; gap: 0; }
+body.slimhead .iconbtn { width: 36px; height: 36px; }
+.subnav, .typenav { top: var(--headh, 70px) !important; }
+
+/* Today: rings + Up next */
+.card.rings { padding: 18px; }
+.ringwrap { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: center; }
+.ringsvg { width: 132px; height: 132px; display: block; }
+.ringsvg circle { fill: none; stroke-linecap: round; }
+.rtrack.r0 { stroke: rgba(240, 135, 58, .16); } .rbar.r0 { stroke: #f0873a; }
+.rtrack.r1 { stroke: rgba(242, 184, 75, .16); } .rbar.r1 { stroke: #f2b84b; }
+.rtrack.r2 { stroke: rgba(76, 196, 137, .16); } .rbar.r2 { stroke: #4cc489; }
+.rbar { transition: stroke-dashoffset 700ms var(--ease-out); }
+.ringin .rbar { animation: ringfill 900ms var(--ease-out) both; }
+@keyframes ringfill { from { stroke-dashoffset: 400; } }
+.ringkey { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ringkey li { display: flex; gap: 10px; align-items: flex-start; }
+.ringkey li i { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 3px; }
+.ringkey li.r0 i { background: #f0873a; } .ringkey li.r1 i { background: #f2b84b; } .ringkey li.r2 i { background: #4cc489; }
+.ringkey span { display: grid; gap: 1px; min-width: 0; }
+.ringkey b { font-size: 16px; color: #f6f2ec; }
+.ringkey small { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.upnext { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; gap: 14px; align-items: center; }
+.unx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.unx small { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold2); }
+.unx b { font-size: 19px; color: #f6f2ec; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.unx span { font-size: 14px; color: var(--muted); }
+.upnext .btn { flex: none; min-width: 112px; min-height: 50px; }
+@media (max-width: 380px) { .ringwrap { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; } .ringsvg { width: 112px; height: 112px; } }
+
+/* Today: quick tiles open one tracking card at a time */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.tile { display: grid; gap: 4px; text-align: left; padding: 12px 14px; min-height: 72px; border-radius: 12px; color: var(--ink);
+  background: var(--glass-fill); border: 1px solid var(--glass-edge); box-shadow: var(--glass-rim), var(--glass-lift); white-space: nowrap;
+  transition: transform var(--press) var(--ease-out), border-color 180ms ease; }
+.tile:active { transform: scale(.97); }
+.tile small { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tile b { font-size: 19px; font-weight: 700; color: #f6f2ec; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+.tile.active { border-color: rgba(240, 135, 58, .55); box-shadow: var(--glass-rim), 0 0 0 1px rgba(240, 135, 58, .35), 0 8px 22px rgba(0, 0, 0, .45); }
+.tile.active small { color: var(--gold2); }
+.tile.add b { color: #ffb178; }
+#today .trackcard { display: none; }
+#today .trackcard.open, body.trackall #today .trackcard { display: block; animation: fade 200ms var(--ease-out); }
+.backupcard { border-color: rgba(242, 184, 75, .35); }
+
+/* Workout: one-tap logging */
+.quick { margin: 4px 0 14px; padding: 14px; border-radius: 12px; background: linear-gradient(180deg, rgba(34, 39, 44, .9), rgba(24, 27, 31, .9)); border: 1px solid var(--line2); }
+.qhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.qhead b { font-size: 16px; color: #f6f2ec; }
+.qrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.qrow.one { grid-template-columns: minmax(0, 1fr); }
+.stepper { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 6px; padding: 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.stepper .btn { min-height: 48px; padding: 0; font-size: 24px; font-weight: 500; }
+.sv { display: grid; text-align: center; line-height: 1.1; }
+.sv b { font-size: 24px; font-weight: 750; color: #f6f2ec; font-variant-numeric: tabular-nums; }
+.sv small { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.qlog { margin-top: 12px; min-height: 52px; font-size: 17px; }
+.qdone { display: flex; align-items: center; gap: 10px; color: #4cc489; font-weight: 650; }
+.qmark { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: #3fbf7f; color: #0e1012; font-weight: 800; }
+.setrow.pb { box-shadow: inset 3px 0 0 #f2b84b; }
+.setrow.pb .sn::after { content: "★ best"; display: block; font-size: 10px; font-weight: 700; color: #f2b84b; letter-spacing: .02em; }
+.focusbtn { margin: 0 0 12px; }
+
+/* Personal best pop */
+.bestpop { position: fixed; left: 50%; top: calc(var(--headh, 70px) + 10px); z-index: 70; display: flex; gap: 12px; align-items: center;
+  max-width: min(92vw, 420px); padding: 12px 16px; border-radius: 14px; color: #fff3e0;
+  background: linear-gradient(180deg, rgba(74, 52, 22, .97), rgba(44, 32, 16, .97)); border: 1px solid rgba(242, 184, 75, .55);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 16px 40px rgba(0, 0, 0, .55), 0 0 28px rgba(242, 184, 75, .25);
+  opacity: 0; transform: translate(-50%, -12px) scale(.96); pointer-events: none; transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out); }
+.bestpop.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.bestpop .bpmark { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; color: #2a1a05; background: linear-gradient(180deg, #ffd27a, #f2b84b); }
+.bestpop span { display: grid; gap: 2px; min-width: 0; }
+.bestpop b { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: #ffd27a; }
+.bestpop small { font-size: 14px; color: #f6eadb; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Finish celebration */
+.celebrate { position: fixed; inset: 0; z-index: 85; display: grid; place-items: center; padding: 20px; background: rgba(6, 7, 8, .78);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity 240ms var(--ease-out); }
+.celebrate.open { opacity: 1; pointer-events: auto; }
+.celin { width: 100%; max-width: 420px; text-align: center; padding: 28px 22px 22px; border-radius: 20px; background: linear-gradient(180deg, #1d2125, #141619);
+  border: 1px solid rgba(240, 135, 58, .3); box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 60px rgba(240, 135, 58, .12);
+  transform: scale(.95) translateY(8px); transition: transform 320ms var(--ease-out); }
+.celebrate.open .celin { transform: none; }
+.celmark svg { width: 84px; height: 84px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.celmark circle { stroke: #f0873a; stroke-width: 4; stroke-dasharray: 176; stroke-dashoffset: 176; }
+.celmark path { stroke: #ffb178; stroke-width: 5; stroke-dasharray: 40; stroke-dashoffset: 40; }
+.celebrate.open .celmark circle { animation: draw 600ms 80ms var(--ease-out) forwards; }
+.celebrate.open .celmark path { animation: draw 380ms 520ms var(--ease-out) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.celin h2 { margin: 12px 0 4px; font-size: 28px; }
+.celstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 10px; margin: 18px 0 14px; }
+.celstats div { display: grid; gap: 2px; padding: 12px 6px; border-radius: 12px; background: var(--surface3); border: 1px solid var(--line); }
+.celstats b { font-size: 22px; color: #f6f2ec; font-variant-numeric: tabular-nums; }
+.celstats small { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.celnote { color: var(--ink2); font-size: 16px; margin: 0 0 18px; }
+body.noscroll { overflow: hidden; }
+
+/* Focus mode */
+body.focusmode #exerciseList > :not(.fcur),
+body.focusmode #workoutTypes, body.focusmode #workoutSummary, body.focusmode #typeWeek,
+body.focusmode #workoutEnd, body.focusmode #typeExport { display: none !important; }
+.focusbar { display: none; }
+body.focusmode .focusbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabh) + 10px + env(safe-area-inset-bottom)); z-index: 44;
+  width: min(calc(100vw - 20px), 740px); display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px auto; gap: 8px; align-items: center; padding: 8px; border-radius: 16px;
+  background: rgba(22, 25, 28, .92); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid var(--line2); box-shadow: 0 14px 36px rgba(0, 0, 0, .55); }
+.focusbar .btn { min-height: 48px; padding: 0 14px; font-size: 22px; }
+.focusbar #fExit { font-size: 15px; }
+.fpos { display: grid; text-align: center; min-width: 0; }
+.fpos b { font-size: 15px; color: #f6f2ec; }
+.fpos small { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.focusmode main { padding-bottom: calc(var(--tabh) + 110px + env(safe-area-inset-bottom)); }
+.fin { animation: fin 240ms var(--ease-out); } .finl { animation: finl 240ms var(--ease-out); }
+@keyframes fin { from { opacity: 0; transform: translateX(24px); } }
+@keyframes finl { from { opacity: 0; transform: translateX(-24px); } }
+
+/* Settings page */
+.setheadrow { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.setheadrow h2 { margin: 0; }
+.setlink { margin-top: 4px; }
+.backuplast { color: var(--gold2); }
+
+/* Progress: weekly report card + trends */
+.weekreport .wrhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+.weekreport .wrhead small { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold2); }
+.weekreport h2 { margin: 2px 0 0; }
+.wrdate { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.wrrow { display: grid; grid-template-columns: minmax(0, 1fr) auto 88px; gap: 12px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); }
+.wrrow span { color: var(--ink2); }
+.wrrow b { font-size: 18px; color: #f6f2ec; font-variant-numeric: tabular-nums; }
+.wrrow small, .trval small { text-align: right; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wrrow small.up, .trval small.up { color: #4cc489; } .wrrow small.down, .trval small.down { color: #ff8a7f; }
+.trrow { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.trname { display: grid; min-width: 0; } .trname b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .trname small { color: var(--muted); font-size: 13px; }
+.trval { display: grid; text-align: right; } .trval b { font-variant-numeric: tabular-nums; }
+.spark { width: 110px; height: 36px; } .spark polyline { fill: none; stroke: #f0873a; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .spark circle { fill: #ffb178; }
+
+/* Before / after slider */
+.cmpwrap { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; background: #050607; touch-action: none; user-select: none; margin: 8px 0 12px; }
+.cmpwrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.cmptop { position: absolute; inset: 0; }
+.cmpline { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #eeeae3; pointer-events: none; box-shadow: 0 0 12px rgba(0, 0, 0, .6); }
+.cmpline i { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 10px; background: rgba(14, 16, 18, .8); border: 2px solid #eeeae3; }
+.cmptag { position: absolute; top: 10px; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: rgba(14, 16, 18, .75); color: #eeeae3; }
+.cmptag.l { left: 10px; } .cmptag.r { right: 10px; }
+.cmprange { width: 100%; accent-color: var(--gold); min-height: 40px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rbar, .bestpop, .celin, .celebrate { transition: none !important; }
+  .ringin .rbar, .fin, .finl { animation: none !important; }
+  .celmark circle, .celmark path { stroke-dashoffset: 0 !important; animation: none !important; }
+}
+@media (max-width: 559px) { .apphead .savestate { font-size: 0; gap: 0; } }
+.bestpop { width: min(92vw, 420px); max-width: none; }
+body.focusmode .toast { bottom: calc(var(--tabh) + 92px + env(safe-area-inset-bottom)); }
+
 </style>
 </head>
 <body>
@@ -1167,15 +1361,8 @@ input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; paddin
         <span class="brandmark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26h6v12H8zM50 26h6v12h-6zM14 20h7v24h-7zM43 20h7v24h-7zM21 30h22v4H21z" fill="currentColor"/></svg></span>
         <span class="brandword">RE-BUILT <em>AT 40</em></span>
       </div>
-      <div class="savestate" id="saveState" role="status" aria-live="polite">Saved on this device</div>
+      <div class="headright"><div class="savestate" id="saveState" role="status" aria-live="polite">Saved on this device</div><button type="button" class="iconbtn" id="openSettings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/></svg></button></div>
     </div>
-    <nav class="tabs" aria-label="Main">
-      <button type="button" data-tab="today" class="active">TODAY</button>
-      <button type="button" data-tab="workout">WORKOUT</button>
-      <button type="button" data-tab="program">PROGRAM</button>
-      <button type="button" data-tab="progress">PROGRESS</button>
-      <button type="button" data-tab="guide">GUIDE</button>
-    </nav>
   </div>
 </header>
 
@@ -1186,6 +1373,8 @@ input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; paddin
       <div class="kicker" id="todayKicker">Your training dashboard</div>
       <h1 id="todayTitle">Today’s training</h1>
     </div>
+    <div id="todayBackup"></div>
+    <div class="card rings" id="todayRings"></div>
     <div class="card hero" id="todayHero"></div>
     <div id="todayCheckin"></div>
     <div id="todayReport"></div>
@@ -1198,7 +1387,8 @@ input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; paddin
       </div>
     </div>
     <div class="sectionlabel">Track your day</div>
-    <div class="card"><h2>Workout and sauna times</h2>
+    <div class="tiles" id="todayTiles"></div>
+    <div class="card trackcard" data-track="times"><h2>Workout and sauna times</h2>
       <div class="times">
         <div class="timeblock">
           <div class="timehead"><b>Workout</b><span class="tiny" id="workoutDur"></span></div>
@@ -1216,12 +1406,12 @@ input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; paddin
         </div>
       </div>
     </div>
-    <div class="card"><h2>Daily steps</h2>
+    <div class="card trackcard" data-track="steps"><h2>Daily steps</h2>
       <p class="tiny" style="margin-top:-6px">Enter today’s total from your phone’s step counter. Update it any time; the last number you enter is kept.</p>
       <div class="stepsrow"><input type="number" id="stepsInput" inputmode="numeric" min="0" step="1" placeholder="e.g. 8500" aria-label="Steps for the whole day"><span class="tiny">steps</span></div>
       <div class="tiny" id="stepsInfo" style="margin-top:8px"></div>
     </div>
-    <div class="card"><h2>Water</h2>
+    <div class="card trackcard" data-track="water"><h2>Water</h2>
       <p class="tiny" style="margin-top:-6px">Tap a glass each time you drink 250 ml. Aim for 2–3 litres a day.</p>
       <div class="water" id="waterBox">
         <div class="waterglasses" id="waterGlasses" aria-hidden="true"></div>
@@ -1232,7 +1422,7 @@ input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; paddin
         </div>
       </div>
     </div>
-    <div class="card"><h2>Sleep</h2>
+    <div class="card trackcard" data-track="sleep"><h2>Sleep</h2>
       <p class="tiny" style="margin-top:-6px">Last night: when you went to bed and when you woke up today.</p>
       <div class="timeblock" style="margin-top:4px">
         <div class="timehead"><b>Sleep</b><span class="tiny" id="sleepDur"></span></div>
@@ -1242,13 +1432,13 @@ input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; paddin
         </div>
       </div>
     </div>
-    <div class="card"><h2>Healthy habits</h2>
+    <div class="card trackcard" data-track="habits"><h2>Healthy habits</h2>
       <p class="tiny" style="margin-top:-6px">Tick what you did today.</p>
       <div class="habits" id="habitList"></div>
       <label for="dayNote" style="margin-top:10px">Notes for today</label>
       <textarea id="dayNote" rows="2" placeholder="How you felt, energy, anything unusual"></textarea>
     </div>
-    <div class="card"><h2>Habit calendar</h2>
+    <div class="card trackcard" data-track="habits"><h2>Habit calendar</h2>
       <p class="tiny" style="margin-top:-6px">Green: done. Red: missed. Tap a day to see which habits.</p>
       <div id="habitCalToday"></div>
     </div>
@@ -1300,6 +1490,7 @@ input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; paddin
     <div class="subview" id="sub-body"></div>
     <div class="subview" id="sub-checkins"></div>
     <div class="subview" id="sub-profile"></div>
+    <div class="subview" id="sub-settings"></div>
   </section>
 
   <!-- ================= GUIDE ================= -->
@@ -1340,6 +1531,13 @@ input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 2px; paddin
 
   <div class="footer">Your data stays on this device unless you export a backup.</div>
 </main>
+<nav class="tabs tabbar" aria-label="Main">
+  <button type="button" data-tab="today" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3.5v2M12 18.5v2"/></svg><span>Today</span></button>
+  <button type="button" data-tab="workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5M6 7.5v9M18 7.5v9M21 9.5v5M6 12h12"/></svg><span>Workout</span></button>
+  <button type="button" data-tab="program"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg><span>Program</span></button>
+  <button type="button" data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M7 16v-4M12 16V8M17 16v-7"/></svg><span>Progress</span></button>
+  <button type="button" data-tab="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9.5M9 8.5h5"/></svg><span>Guide</span></button>
+</nav>
 
 <div class="sheet" id="sheet" aria-hidden="true"><div class="sheetin" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="grab"></div><div id="sheetBody"></div><button type="button" class="btn block" id="sheetClose" style="margin-top:18px">Close</button></div></div>
 <div class="dialog" id="dialog" aria-hidden="true"><div class="dialogin" role="alertdialog" aria-modal="true" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><div class="db" id="dialogBody"></div><div class="btnrow" id="dialogButtons"></div></div></div>
@@ -3793,6 +3991,7 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
     t.running = false; t.pausedByOther = !!silent; t.cdPlaying = false;
     stopCountdown();
     renderFn(id, t);
+    GB.emit('timer-tick', { id, t });
     stopTickerIfIdle();
   }
 
@@ -3801,6 +4000,7 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
     t.running = false; t.remaining = t.duration; t.finished = false; t.lastCue = null; t.cdPlaying = false;
     stopCountdown();
     renderFn(id, t);
+    GB.emit('timer-tick', { id, t });
     stopTickerIfIdle();
   }
 
@@ -3832,6 +4032,7 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
         alarm(); letsGo();
       }
       renderFn(id, t);
+      GB.emit('timer-tick', { id, t });
     });
     stopTickerIfIdle();
   }
@@ -5183,7 +5384,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     const history = all.filter(x => x.setsDone > 0).reverse();
     const missedRecent = tot.missedDays.slice(-10).reverse();
 
-    el.innerHTML = `
+    el.innerHTML = `${GB.premium ? GB.premium.weekCard() : ''}
       <div class="card">
         <div style="display:flex;gap:10px;align-items:end">
           <div style="flex:1"><label for="sumDate">Show day</label><input type="date" id="sumDate" value="${viewDate}" max="${GB.today()}"></div>
@@ -5486,6 +5687,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       `<label class="habit ${h[k] ? 'on' : ''}"><input type="checkbox" data-habit="${k}" ${h[k] ? 'checked' : ''}><span>${GB.esc(k === 'protein' && protein ? `Hit my protein (about ${Math.round(protein)} g)` : label)}</span></label>`).join('');
     GB.habitCal.render($('habitCalToday'));
     if (document.activeElement !== $('dayNote')) $('dayNote').value = log.note || '';
+    soon();
   }
 
   /** Per-date record: workout/sauna times and steps. */
@@ -5514,7 +5716,10 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     $('saunaDur').textContent = s != null ? `Total ${fmtDur(s)}` : '';
     const sl = minutesBetween(log.sleepBed, log.sleepWake);
     $('sleepDur').textContent = sl != null ? `${fmtDur(sl)} of sleep` : '';
+    soon();
   }
+  let soonT = 0;
+  function soon() { if (soonT) return; soonT = requestAnimationFrame(() => { soonT = 0; if (GB.premium && GB.$('today').classList.contains('active')) { GB.premium.renderTiles(); GB.premium.renderRings(); } }); }
 
   function renderSteps() {
     const st = GB.store.state, log = dayLog(false), inp = $('stepsInput');
@@ -5524,6 +5729,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     const avg = weekVals.length ? Math.round(weekVals.reduce((a, b) => a + b, 0) / weekVals.length) : null;
     $('stepsInfo').textContent = (log.steps ? `Saved: ${Number(log.steps).toLocaleString()} steps on ${GB.fmtDate(st.selection.date)}. ` : '') +
       (avg != null ? `Week ${wk} average: ${avg.toLocaleString()} steps a day over ${weekVals.length} day${weekVals.length === 1 ? '' : 's'}.` : '');
+    soon();
   }
 
   function render() {
@@ -5552,7 +5758,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       <p class="focus">${esc(p.focus)}</p>
       <p class="objective">${esc(p.objective)}</p>
       <div class="locrow" style="margin-top:14px"><div class="seg" id="todayLoc" role="group" aria-label="Gym or home"><button type="button" data-loc="GYM" class="gym ${c.location === 'GYM' ? 'active' : ''}">GYM</button><button type="button" data-loc="HOME" class="home ${c.location === 'HOME' ? 'active' : ''}">HOME</button></div><span class="tiny">${c.location === 'HOME' ? 'No equipment needed' : 'Full gym'}</span></div>
-      <button type="button" class="btn primary block big startbtn" id="openWorkout">${prog.done && prog.done < prog.total ? 'CONTINUE WORKOUT' : isActive ? 'START TODAY’S WORKOUT' : 'OPEN THIS WORKOUT'}</button>
+      <button type="button" class="btn primary block big startbtn" id="openWorkout">${marked ? 'REVIEW WORKOUT' : prog.done && prog.done < prog.total ? 'CONTINUE WORKOUT' : isActive ? 'START TODAY’S WORKOUT' : 'OPEN THIS WORKOUT'}</button>
       <div class="facts">
         <div class="fact"><b>Time</b><span>About ${mins} min</span></div>
         <div class="fact"><b>${p.kind === 'Strength' ? 'Effort' : 'How hard'}</b><span>${p.kind === 'Strength' ? `${esc(P.rirText(c.week))} reps in reserve` : esc(p.plain.howHard)}</span></div>
@@ -5601,6 +5807,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     renderTimes();
     renderSteps();
     renderWellbeing();
+    if (GB.premium) GB.premium.todayRefresh();
   }
 
   function lastTrainedNote(c) {
@@ -5710,6 +5917,8 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     });
     renderEnd();
     renderTypes();
+    c.items.forEach((it, i) => refreshQuick(i));
+    GB.emit && GB.emit('workout-rendered');
   }
 
   /* ---------- Workout types: sticky sub-menu, filter, week view, export ---------- */
@@ -5768,6 +5977,72 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     return txt ? `<div class="lastset"><span>Last time</span> ${esc(txt)}</div>` : '';
   }
 
+  /* ---------- 5.9 One-tap logging and personal bests ---------- */
+  function quickable(ex) { return ['load', 'bodyweight', 'time'].includes(ex.mode) && !ex.walk; }
+  function rowInputs(i, n) {
+    const row = document.querySelector(`#ex-${i} .setrow[data-row="${n}"]`);
+    return row ? { row, w: row.querySelector('[data-f="weight"]'), r: row.querySelector('[data-f="reps"]'), chk: row.querySelector('[data-f="done"]') } : null;
+  }
+  function firstNum(v) { const m = String(v == null ? '' : v).match(/\d+(?:[.,]\d+)?/); return m ? +m[0].replace(',', '.') : null; }
+  function valOf(inp) { if (!inp) return null; const v = firstNum(inp.value); return v != null ? v : firstNum(inp.placeholder); }
+  function nextRow(i) {
+    const rows = $$(`#ex-${i} .setrow:not(.hdr)`);
+    const k = rows.findIndex(r => !r.classList.contains('done'));
+    return { n: k, count: rows.length };
+  }
+  function refreshQuick(i) {
+    const box = $('q-' + i); if (!box || !current) return;
+    const it = current.items[i]; if (!it) return;
+    const { n, count } = nextRow(i);
+    if (n < 0) { box.innerHTML = `<div class="qdone"><span class="qmark">✓</span><span>All ${count} sets logged</span></div>`; return; }
+    const ri = rowInputs(i, n), unit = it.ex.mode === 'time' ? 'sec' : 'reps';
+    const w = ri.w ? valOf(ri.w) : null, r = valOf(ri.r);
+    const prev = lastFor(it);
+    box.innerHTML = `<div class="qhead"><b>Set ${n + 1} of ${count}</b>${prev ? `<button type="button" class="linkbtn" data-act="q-same" data-i="${i}">Same as last time</button>` : ''}</div>
+      <div class="qrow ${ri.w ? '' : 'one'}">
+        ${ri.w ? `<div class="stepper"><button type="button" class="btn" data-act="q-step" data-f="weight" data-d="-1" data-i="${i}" aria-label="Less weight">−</button><span class="sv"><b>${w != null ? GB.fmtNum(w, 2) : '0'}</b><small>kg</small></span><button type="button" class="btn" data-act="q-step" data-f="weight" data-d="1" data-i="${i}" aria-label="More weight">+</button></div>` : ''}
+        <div class="stepper"><button type="button" class="btn" data-act="q-step" data-f="reps" data-d="-1" data-i="${i}" aria-label="Fewer ${unit}">−</button><span class="sv"><b>${r != null ? r : 0}</b><small>${unit}</small></span><button type="button" class="btn" data-act="q-step" data-f="reps" data-d="1" data-i="${i}" aria-label="More ${unit}">+</button></div>
+      </div>
+      <button type="button" class="btn primary block qlog" data-act="q-log" data-i="${i}">✓ Log set ${n + 1}</button>`;
+  }
+  function lastFor(it) {
+    const h = (GB.store.state.history[it.id] || []).filter(x => x.key !== GB.logKey(current.week, current.day, it.id) && (x.sets || []).some(s => s && s.done));
+    return h.length ? h[h.length - 1] : null;
+  }
+  function stepSize(it, f) {
+    if (f === 'reps') return it.ex.mode === 'time' ? 5 : 1;
+    const inc = (GB.store.state.settings.increments || {})[it.ex.equip];
+    return inc > 0 ? inc : (it.ex.mode === 'load' ? 2.5 : 1);
+  }
+  function setField(inp, v) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+  /** Best earlier set for this exercise (kg, then reps), ignoring today's record. */
+  function bestBefore(it) {
+    const key = GB.logKey(current.week, current.day, it.id);
+    let best = null;
+    (GB.store.state.history[it.id] || []).forEach(h => {
+      if (h.key === key) return;
+      (h.sets || []).forEach(s => {
+        if (!s || !s.done) return;
+        const w = +s.weight || 0, r = +s.reps || 0;
+        if (!best || w > best.w || (w === best.w && r > best.r)) best = { w, r };
+      });
+    });
+    return best;
+  }
+  function checkBest(i, n) {
+    const it = current.items[i]; if (!it || !quickable(it.ex)) return;
+    const log = getLog(current, it, false); const s = log && log.sets[n]; if (!s || !s.done) return;
+    const best = bestBefore(it); if (!best) return;   // first time ever: nothing to beat yet
+    const w = +s.weight || 0, r = +s.reps || 0;
+    const isPB = w > 0 ? (w > best.w || (w === best.w && r > best.r)) : (best.w === 0 && r > best.r);
+    if (!isPB) return;
+    s.pb = true; GB.store.save();
+    const row = document.querySelector(`#ex-${i} .setrow[data-row="${n}"]`);
+    if (row) row.classList.add('pb');
+    const what = w > 0 ? `${GB.fmtNum(w, 2)} kg × ${r}` : `${r} ${it.ex.mode === 'time' ? 's' : 'reps'}`;
+    GB.premium && GB.premium.best(`${it.ex.name}: ${what}`);
+  }
+
   function sectionHead(c, sec) {
     const p = c.plan, rec = GB.program.dayRecord(c.day, c.week);
     const n = c.items.filter(i => i.section === sec).length;
@@ -5789,6 +6064,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     $('workoutSummary').innerHTML = `
       <div style="margin-bottom:12px"><div class="tiny" style="margin-bottom:6px" id="wkProgText">${prog.done} of ${prog.total} sets complete ${placeTxt}</div><div class="progressbar"><i id="wkProgBar" style="transform:scaleX(${pct / 100})"></i></div></div>
       <div class="locrow"><div class="seg" id="locationSeg" role="group" aria-label="Training location"><button type="button" data-loc="GYM" class="gym ${c.location === 'GYM' ? 'active' : ''}">GYM ${segCount(c, 'GYM')}</button><button type="button" data-loc="HOME" class="home ${c.location === 'HOME' ? 'active' : ''}">HOME ${segCount(c, 'HOME')}</button></div></div>
+      <button type="button" class="btn block focusbtn" id="focusGo">Focus mode · one exercise at a time</button>
       <div id="sessionPanel"></div>
       <details class="glasspanel aboutsess" id="aboutSession" ${aboutOpen ? 'open' : ''}><summary><span class="gpmain"><b>About this session</b><span class="tiny">Effort, phase, warm-up and tips</span></span><span class="gpchev" aria-hidden="true"></span></summary><div class="gpbody">
       <div class="pills" style="margin:0 0 10px"><span class="pill gold">${esc(p.kind)}</span><span class="pill ${c.location === 'GYM' ? 'gold' : 'teal'}">${c.location}</span><span class="pill ${c.week === 7 ? 'deload' : ''}">${esc(GB.program.phaseFor(c.week).name)}</span>${p.kind === 'Strength' ? `<span class="pill">Target ${esc(GB.program.rirText(c.week))} RIR</span>` : ''}</div>
@@ -5797,6 +6073,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       ${p.warmup ? `<details class="glasspanel warmup"><summary><span class="gpmain"><b>Warm-up · 5–8 min</b><span class="tiny">Not logged. Warm-up sets never count as working sets.</span></span><span class="gpchev" aria-hidden="true"></span></summary><div class="gpbody"><ol class="warm">${GB.program.WARMUP.map(w => `<li><b>${esc(w[0])}</b> · ${esc(w[1])}</li>`).join('')}</ol></div></details>` : ''}
       ${c.location === 'HOME' ? `<p class="tiny">HOME: no weights or machines. Count reps or seconds instead of kilos. If a move is too easy for the target effort, use the harder version in its guide.</p>` : ''}</div></details>`;
     $('aboutSession').addEventListener('toggle', e => { aboutOpen = e.target.open; });
+    $('focusGo').onclick = () => GB.premium && GB.premium.focus.start();
     GB.$$('#locationSeg button').forEach(b => b.onclick = () => {
       GB.store.state.selection.location[c.day] = b.dataset.loc; GB.store.save(); render();
     });
@@ -5848,7 +6125,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     const setRows = Array.from({ length: rows }, (_, n) => {
       const s = (log.sets || [])[n] || {};
       const extra = n >= it.sets;
-      return `<div class="setrow ${rowClass(ex, it)} ${s.done ? 'done' : ''}" data-row="${n}">
+      return `<div class="setrow ${rowClass(ex, it)} ${s.done ? 'done' : ''}${s.done && s.pb ? ' pb' : ''}" data-row="${n}">
         <span class="sn">${n + 1}${extra ? '<small style="font-size:10px;display:block;color:var(--muted)">extra</small>' : ''}</span>
         ${fields.map(f => `<input type="number" step="any" min="0" inputmode="${f[2]}" data-i="${i}" data-n="${n}" data-f="${f[0]}" value="${esc(s[f[0]] != null ? s[f[0]] : '')}" placeholder="${esc(placeholderFor(c, it, rec, log, n, f))}" aria-label="Set ${n + 1} ${f[1]}">`).join('')}
         <span class="tick"><input type="checkbox" class="chk" data-i="${i}" data-n="${n}" data-f="done" ${s.done ? 'checked' : ''} aria-label="Set ${n + 1} complete"></span>
@@ -5896,6 +6173,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
         </details>
         ${prev || !compact ? `<div class="prev"><b>Previous session</b>${prev ? `${esc(GB.progression.fmtSets(prev, ex.mode))} <span class="tiny">· week ${prev.week}, ${esc(GB.fmtDate(prev.date))}</span>` : '<span class="tiny">No previous record for this exercise yet.</span>'}</div>` : ''}
         ${showRec ? recBox : ''}
+        ${quickable(ex) ? `<div class="quick" id="q-${i}" data-i="${i}"></div>` : ''}
         <div class="sets">${header}${setRows}</div>
         <div class="btnrow" style="margin-top:4px"><button type="button" class="linkbtn" data-act="add-set" data-i="${i}">+ Add set</button>${rows > it.sets ? `<button type="button" class="linkbtn danger" data-act="remove-set" data-i="${i}">Remove extra set</button>` : ''}${(log.sets || []).some(x => x && x.done) ? '' : `<button type="button" class="linkbtn skipbtn" data-act="skip" data-i="${i}">Skip today</button>`}</div>
         <div class="exfoot">
@@ -6096,7 +6374,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       const days = GB.store.state.days = GB.store.state.days || {}, r = days[c.date] = days[c.date] || {};
       if (v) { r.workoutDone = true; r.workoutDoneAt = new Date().toISOString(); } else { delete r.workoutDone; delete r.workoutDoneAt; }
       GB.store.save(); renderEnd(); GB.emit('day-changed');
-      GB.toast(v ? 'Workout marked complete. Well done.' : 'Marked as not finished');
+      if (v && GB.premium) GB.premium.celebrate(current); else GB.toast(v ? 'Workout marked complete. Well done.' : 'Marked as not finished');
     };
     if ($('finishDay')) $('finishDay').onclick = () => setDone(true);
     if ($('unfinishDay')) $('unfinishDay').onclick = () => setDone(false);
@@ -6143,6 +6421,9 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     }
     syncHistory(current, it, log);
     GB.store.save();
+    if (f === 'done' && el.checked) checkBest(+el.dataset.i, n);
+    if (f === 'done' && !el.checked && log.sets[n]) { delete log.sets[n].pb; el.closest('.setrow').classList.remove('pb'); }
+    refreshQuick(+el.dataset.i);
   }
 
   async function onClick(e) {
@@ -6201,6 +6482,32 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       GB.toast(act === 'unskip' ? 'Back on today’s list' : current.location === 'GYM' && it.alt ? 'Skipped here. Its home swap is waiting on your home list.' : 'Skipped for today only');
       return;
     }
+    if (act === 'q-step' || act === 'q-log' || act === 'q-same') {
+      const { n } = nextRow(i);
+      if (act === 'q-same') {
+        const prev = lastFor(it); if (!prev) return;
+        $$(`#ex-${i} .setrow:not(.hdr)`).forEach((row, k) => {
+          if (row.classList.contains('done')) return;
+          const ps = prev.sets[k] || prev.sets.filter(x => x && x.done).slice(-1)[0]; if (!ps) return;
+          ['weight', 'reps'].forEach(f => { const inp = row.querySelector(`[data-f="${f}"]`); if (inp && ps[f] !== '' && ps[f] != null) setField(inp, ps[f]); });
+        });
+        refreshQuick(i); GB.toast('Filled in from last time'); return;
+      }
+      if (n < 0) return;
+      const ri = rowInputs(i, n);
+      if (act === 'q-step') {
+        const inp = b.dataset.f === 'weight' ? ri.w : ri.r; if (!inp) return;
+        const v = Math.max(0, Math.round(((valOf(inp) || 0) + (+b.dataset.d) * stepSize(it, b.dataset.f)) * 100) / 100);
+        setField(inp, String(v)); refreshQuick(i);
+        try { if (st.settings.vibrate && navigator.vibrate) navigator.vibrate(6); } catch (err) { /* no haptics */ }
+        return;
+      }
+      // Log set: confirm shown numbers, then tick.
+      if (ri.w && !ri.w.value && valOf(ri.w) != null) setField(ri.w, String(valOf(ri.w)));
+      if (ri.r && !ri.r.value && valOf(ri.r) != null) setField(ri.r, String(valOf(ri.r)));
+      if (ri.chk && !ri.chk.checked) { ri.chk.checked = true; ri.chk.dispatchEvent(new Event('input', { bubbles: true })); }
+      return;
+    }
     if (act === 'video') { videoSheet(it, i); return; }
     if (act === 't-test') { GB.audio.test(); return; }
     if (act === 'tb-toggle' || act === 'tb-reset') {
@@ -6247,6 +6554,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     wrap.innerHTML = exerciseCard(current, it, i);
     old.replaceWith(wrap.firstElementChild);
     paintTimer(it.id, GB.timer.get(it.id, timerDefault(it)));
+    refreshQuick(i);
   }
 
   function videoSheet(it, i) {
@@ -6275,7 +6583,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     list.addEventListener('click', onClick);
   }
 
-  GB.workout = { init, render, ytSearch, isYouTube };
+  GB.workout = { init, render, ytSearch, isYouTube, current: () => current, refreshQuick };
 })(window.GB = window.GB || {});
 
 /* ---- ui-program.js ---- */
@@ -6454,7 +6762,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
   function showSub(name, fromHistory) {
     const changed = sub !== name;
     sub = name;
-    $$('#progressNav button').forEach(b => b.classList.toggle('active', b.dataset.sub === name));
+    $$('#progressNav button').forEach(b => b.classList.toggle('active', b.dataset.sub === (name === 'settings' ? 'profile' : name)));
     $$('.subview').forEach(v => v.classList.toggle('active', v.id === 'sub-' + name));
     render();
     if (changed && !fromHistory && GB.nav) GB.nav.page();
@@ -6466,6 +6774,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     if (sub === 'body') renderBody();
     if (sub === 'checkins') renderChecks();
     if (sub === 'profile') renderProfile();
+    if (sub === 'settings') renderSettings();
   }
 
   /* ======================= STRENGTH ======================= */
@@ -6497,6 +6806,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
         <div class="stats"><div class="stat"><b>Exercises</b><span>${ids.length}</span></div><div class="stat"><b>Sessions</b><span>${totalSessions}</span></div><div class="stat"><b>Week</b><span>${st.selection.week}</span></div></div>
         <label for="sxSearch">Search exercises</label><input type="search" id="sxSearch" placeholder="e.g. press, row, curl" value="${esc(strengthQuery)}">
       </div>
+      ${GB.premium ? GB.premium.trendsCard() : ''}
       <div id="sxList">${shown.length ? shown.map(strengthItem).join('') : `<div class="empty">${ids.length ? 'No exercise matches your search.' : 'No strength history yet. Tick completed sets in the Workout tab and they appear here automatically.'}</div>`}</div>`;
     const search = $('sxSearch');
     search.oninput = () => { strengthQuery = search.value; const pos = search.selectionStart; renderStrength(); const s2 = $('sxSearch'); s2.focus(); try { s2.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } };
@@ -6743,6 +7053,23 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
         <button type="button" class="btn primary block" id="pSave">Save personal details</button>
         <button type="button" class="btn block" id="pSetup" style="margin-top:10px">Update profile step by step</button>
       </div>
+      <button type="button" class="btn block setlink" id="pSettings">Settings: sounds, backup, offline</button>`;
+    $('pSave').onclick = () => {
+      Object.assign(p, { name: $('pName').value.trim(), age: GB.num($('pAge').value) || p.age, height: GB.num($('pHeight').value) || p.height, startWeight: GB.num($('pStart').value) || p.startWeight, currentWeight: GB.num($('pCurrent').value) || p.currentWeight, startWaist: GB.num($('pWaist').value) || p.startWaist, sex: $('pSex').value.trim() || p.sex, goal: $('pGoal').value.trim() || p.goal });
+      GB.store.saveNow(); renderProfile(); GB.toast('Personal details saved');
+    };
+    $('pSetup').onclick = () => GB.onboard.show();
+    $('pSettings').onclick = () => showSub('settings');
+    if ($('pInstall')) $('pInstall').onclick = async () => { await GB.install(); renderProfile(); };
+    GB.photosUI.render($('photosCard'));
+  }
+
+  /* ======================= SETTINGS (one place) ======================= */
+  function renderSettings() {
+    const st = S(), s = st.settings;
+    const last = s.lastBackupAt ? GB.fmtDate(s.lastBackupAt.slice(0, 10)) : null;
+    $('sub-settings').innerHTML = `
+      <div class="setheadrow"><button type="button" class="btn small" id="setBack">‹ Profile</button><h2>Settings</h2></div>
       <div class="card offlinecard" id="offlineCard"><h2>Using the app with no internet</h2>
         <div class="offstate" id="offState"><i></i><span><b id="offTitle">Checking…</b><span class="tiny" id="offText"></span></span></div>
         <p class="tiny" style="margin:12px 0 0">Check this line is green at home before you leave for the gym. Updates download quietly whenever you have internet.</p>
@@ -6760,6 +7087,8 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
         <p class="tiny">Rest timers start when you tap Start. A voice counts down the last 5 seconds, then an alarm sounds when your rest is over.</p>
         <label class="switch">Vibrate when rest ends<input type="checkbox" id="sVibrate" ${s.vibrate ? 'checked' : ''}></label>
         <label class="switch">Keep screen awake while a timer runs<input type="checkbox" id="sAwake" ${s.keepAwake ? 'checked' : ''}></label>
+        <label class="switch">Keep screen awake during workouts<input type="checkbox" id="sWake" ${s.wakeWorkout !== false ? 'checked' : ''}></label>
+        <label class="switch">Show the rest timer on the lock screen<input type="checkbox" id="sLock" ${s.lockTimer !== false ? 'checked' : ''}></label>
         <label class="switch">Start the rest timer automatically when I tick a set<input type="checkbox" id="sAuto" ${s.autoRest === true ? 'checked' : ''}></label>
         <label for="sVol">Alarm volume</label><input type="range" id="sVol" min="0.3" max="1" step="0.05" value="${esc(s.volume || 1)}" style="width:100%;accent-color:var(--gold);min-height:40px">
         <button type="button" class="btn teal block" id="sTest" style="margin-top:8px">Test sound</button>
@@ -6771,6 +7100,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       </div>
       <div class="card"><h2>Backup &amp; restore</h2>
         <p class="tiny">All data stays on this device in this browser. Export a backup regularly, especially before clearing browser data or changing phones.</p>
+        <p class="tiny backuplast">${last ? `Last backup: ${esc(last)}` : 'No backup saved yet.'}</p>
         <div class="btnrow"><button type="button" class="btn primary" id="bExport">Export backup</button><button type="button" class="btn" id="bCopy">Copy backup text</button></div>
         <label class="btn block" style="margin-top:10px" for="bImport">Restore from backup file</label><input type="file" id="bImport" accept=".json,application/json,text/plain" style="position:absolute;width:1px;height:1px;opacity:0">
         <details class="tech"><summary>Paste backup text instead</summary><textarea id="bPaste" placeholder="Paste the backup JSON here"></textarea><button type="button" class="btn block" id="bPasteGo" style="margin:10px 0 12px">Check pasted backup</button></details>
@@ -6781,11 +7111,6 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
         <p class="tiny" id="storageInfo" style="margin-top:10px"></p>
       </div>`;
 
-    $('pSave').onclick = () => {
-      Object.assign(p, { name: $('pName').value.trim(), age: GB.num($('pAge').value) || p.age, height: GB.num($('pHeight').value) || p.height, startWeight: GB.num($('pStart').value) || p.startWeight, currentWeight: GB.num($('pCurrent').value) || p.currentWeight, startWaist: GB.num($('pWaist').value) || p.startWaist, sex: $('pSex').value.trim() || p.sex, goal: $('pGoal').value.trim() || p.goal });
-      GB.store.saveNow(); renderProfile(); GB.toast('Personal details saved');
-    };
-    $('pSetup').onclick = () => GB.onboard.show();
     $('rHour').onchange = () => { s.reportHour = +$('rHour').value; GB.store.save(); };
     $('rSave').onclick = () => {
       const v = $('rEmail').value.trim();
@@ -6801,7 +7126,6 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       if (v && v !== (s.reportEmail || '') && !GB.report.setEmail(v)) { $('rMsg').textContent = 'That email address doesn’t look right.'; return; }
       GB.report.send(GB.today(), $('rMsg'));
     };
-    if ($('pInstall')) $('pInstall').onclick = async () => { await GB.install(); renderProfile(); };
     const bind = (id, key) => { $(id).onchange = () => { s[key] = $(id).checked; GB.store.save(); }; };
     bind('sVibrate', 'vibrate'); bind('sAwake', 'keepAwake'); bind('sAuto', 'autoRest');
     $('sVol').oninput = () => { s.volume = +$('sVol').value; GB.store.save(); };
@@ -6818,7 +7142,12 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     };
     $('bClear').onclick = clearData;
     storageInfo();
-    GB.photosUI.render($('photosCard'));
+    $('setBack').onclick = () => showSub('profile');
+    if ($('sWake')) $('sWake').onchange = () => { s.wakeWorkout = $('sWake').checked; GB.store.save(); GB.premium && GB.premium.wake(); };
+    if ($('sLock')) $('sLock').onchange = async () => {
+      s.lockTimer = $('sLock').checked; GB.store.save();
+      if (s.lockTimer && GB.premium) { const ok = await GB.premium.askNotify(); if (!ok) GB.toast('Notifications are off for this app in Chrome. The timer still shows on the lock screen while it plays.'); }
+    };
   }
 
   function lastWaist() { const m = sortedMeasurements().find(x => GB.num(x.values.waist)); return m ? GB.num(m.values.waist) : null; }
@@ -6843,7 +7172,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     try {
       if (window.claude && window.claude.use) {
         const dl = await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 4000))]);
-        if (dl) { await dl.save({ filename: backupName(), data: json }); $('bMsg').textContent = 'Backup saved.'; return; }
+        if (dl) { await dl.save({ filename: backupName(), data: json }); $('bMsg').textContent = 'Backup saved.'; markBackup(); return; }
       }
     } catch (e) { /* fall through */ }
     try {
@@ -6851,13 +7180,15 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       const a = document.createElement('a'), u = URL.createObjectURL(blob);
       a.href = u; a.download = backupName(); document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(u), 4000);
-      $('bMsg').textContent = `Backup file ${backupName()} created. If nothing downloaded, use “Copy backup text”.`;
+      $('bMsg').textContent = `Backup file ${backupName()} created. If nothing downloaded, use “Copy backup text”.`; markBackup();
     } catch (e) { $('bMsg').textContent = 'Download is blocked here. Use “Copy backup text” and paste it into a note or email to yourself.'; }
   }
 
+  function markBackup() { const s = S().settings; s.lastBackupAt = new Date().toISOString(); delete s.backupSnooze; GB.store.save(); GB.emit && GB.emit('backup-saved'); }
+
   async function copyBackup() {
     const json = GB.store.exportJSON();
-    try { await navigator.clipboard.writeText(json); $('bMsg').textContent = 'Backup copied. Paste it into a note, email or file to keep it safe.'; }
+    try { await navigator.clipboard.writeText(json); $('bMsg').textContent = 'Backup copied. Paste it into a note, email or file to keep it safe.'; markBackup(); }
     catch (e) {
       $('bPaste').value = json; $('bPaste').closest('details').open = true; $('bPaste').select();
       $('bMsg').textContent = 'Clipboard is blocked here: the backup text is selected in the box above; copy it manually.';
@@ -6871,22 +7202,22 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     const ok = await GB.confirm('Replace your current data?', `This backup contains ${s.sessions} logged exercise session(s) across ${s.exercises} exercise(s), ${s.measurements} measurement entr${s.measurements === 1 ? 'y' : 'ies'} and ${s.checks} weekly check-in(s).<br><br>Your current data will be replaced. A copy of it is kept so you can undo this once.`, 'Restore');
     if (!ok) return;
     GB.store.replaceState(info.next);
-    GB.refreshAll(); showSub('profile'); GB.toast('Backup restored');
+    GB.refreshAll(); showSub('settings'); GB.toast('Backup restored');
   }
 
   async function clearData() {
     const ok = await GB.confirm('Clear all personal data?', 'This deletes your workout logs, strength history, measurements, check-ins and personal details from this device. Settings and progress photos are kept (delete photos one by one in Progress photos). Export a backup first if you might want it later. You can undo this once from this screen.', 'Clear everything', true);
     if (!ok) return;
-    GB.store.clearAll(); GB.refreshAll(); showSub('profile'); GB.toast('Personal data cleared'); GB.onboard.check();
+    GB.store.clearAll(); GB.refreshAll(); showSub('settings'); GB.toast('Personal data cleared'); GB.onboard.check();
   }
 
   function init() {
     $$('#progressNav button').forEach(b => b.onclick = () => showSub(b.dataset.sub));
     GB.on('installable', () => { if (sub === 'profile' && GB.$('progress').classList.contains('active')) renderProfile(); });
-    GB.on('voices', () => { if (sub === 'profile' && GB.$('progress').classList.contains('active') && !document.activeElement.closest('#sub-profile')) renderProfile(); });
+    GB.on('voices', () => { if (sub === 'settings' && GB.$('progress').classList.contains('active') && !document.activeElement.closest('#sub-settings')) renderSettings(); });
   }
 
-  GB.progressUI = { init, render, showSub, MEASURES, interpret, current: () => sub };
+  GB.progressUI = { init, render, showSub, MEASURES, interpret, current: () => sub, exportBackup };
 })(window.GB = window.GB || {});
 
 /* ---- ui-guide.js ---- */
@@ -7372,6 +7703,346 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
   GB.onboard = { run: cfg => open('custom', cfg), check, show, measure, back, close, needsSetup, complete, checkinDue, SIZES, isOpen: () => !!F };
 })(window.GB);
 
+/* ---- premium.js ---- */
+/* ==========================================================================
+   RE-BUILT AT 40 · Premium coaching layer
+   Bottom tab bar, slim header, Today rings + Up next + quick tiles,
+   backup reminder, focus mode, personal-best moments, finish celebration,
+   screen wake lock, lock-screen rest timer, weekly report card,
+   best-lift trends and the before/after photo slider.
+   ========================================================================== */
+(function (GB) {
+  'use strict';
+  const { $, $$, esc } = GB;
+  const S = () => GB.store.state;
+  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const buzz = p => { try { if (S().settings.vibrate && navigator.vibrate) navigator.vibrate(p); } catch (e) { /* no haptics */ } };
+  const STEPS_TARGET = 8000;
+
+  /* ---------------- Header: slim on scroll, sticky offsets ---------------- */
+  function header() {
+    const head = document.querySelector('.apphead');
+    const setH = () => document.documentElement.style.setProperty('--headh', head.getBoundingClientRect().height + 'px');
+    let slim = false;
+    const onScroll = () => {
+      const s = window.scrollY > 28;
+      if (s !== slim) { slim = s; document.body.classList.toggle('slimhead', s); requestAnimationFrame(setH); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(setH).observe(head); else window.addEventListener('resize', setH);
+    setH();
+    $('openSettings').onclick = () => { GB.showTab('progress'); GB.progressUI.showSub('settings'); };
+  }
+
+  /* ---------------- Today: rings, Up next, tiles, backup ---------------- */
+  function dayRec(date) { const d = S().days || {}; return d[date] || {}; }
+  function setsDone(c, it) { const l = S().logs[GB.logKey(c.week, c.day, it.id)]; return l ? Math.min(it.sets, (l.sets || []).filter(s => s && s.done).length) : 0; }
+
+  function ringData(c) {
+    const P = GB.program, dp = P.dayProgress(c.day, c.week), rec = dayRec(c.date);
+    const train = rec.workoutDone ? 1 : dp.total ? dp.done / dp.total : 0;
+    const coreItems = P.session(c.day, c.week, 'HOME').filter(i => (i.section === 'pcore' || i.section === 'core') && !i.optional);
+    let cd = 0, ct = 0; coreItems.forEach(i => { ct += i.sets; cd += setsDone(c, i); });
+    const steps = Math.min(1, (+rec.steps || 0) / STEPS_TARGET), water = Math.min(1, (+rec.waterMl || 0) / GB.insights.WATER_TARGET_ML);
+    return [
+      { k: 'train', label: 'Training', v: Math.min(1, train), sub: rec.workoutDone ? 'Complete' : dp.total ? `${dp.done} of ${dp.total} sets` : 'Rest day' },
+      { k: 'core', label: 'Back & core', v: ct ? Math.min(1, cd / ct) : 0, sub: ct ? `${cd} of ${ct} sets` : 'None today' },
+      { k: 'life', label: 'Steps & water', v: (steps + water) / 2, sub: `${Math.round(steps * 100)}% · ${Math.round(water * 100)}%` }
+    ];
+  }
+  function ringsSvg(data) {
+    const R = [52, 40, 28], W = 10;
+    return `<svg class="ringsvg" viewBox="0 0 128 128" aria-hidden="true">${data.map((d, i) => {
+      const r = R[i], L = 2 * Math.PI * r, off = L * (1 - Math.max(0, Math.min(1, d.v)));
+      return `<circle class="rtrack r${i}" cx="64" cy="64" r="${r}" stroke-width="${W}"/><circle class="rbar r${i}" cx="64" cy="64" r="${r}" stroke-width="${W}" stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 64 64)"/>`;
+    }).join('')}</svg>`;
+  }
+  function upNext(c) {
+    const next = c.items.find(it => !it.skipped && !it.optional && setsDone(c, it) < it.sets);
+    if (!next) return null;
+    return { it: next, n: setsDone(c, next) + 1, idx: c.items.indexOf(next) };
+  }
+  let ringsShown = false;
+  function renderRings() {
+    const box = $('todayRings'); if (!box) return;
+    const c = GB.ctx(), data = ringData(c), nx = upNext(c), rec = dayRec(c.date);
+    box.innerHTML = `<div class="ringwrap">${ringsSvg(data)}<ul class="ringkey">${data.map((d, i) => `<li class="r${i}"><i></i><span><b>${esc(d.label)}</b><small>${esc(d.sub)}</small></span></li>`).join('')}</ul></div>
+      <div class="upnext">${nx && !rec.workoutDone ? `<div class="unx"><small>Up next · ${esc(c.location === 'GYM' ? 'gym' : 'home')}</small><b>${esc(nx.it.ex.name)}</b><span>Set ${nx.n} of ${nx.it.sets} · ${esc(nx.it.reps)}${nx.it.rirText ? ` · RIR ${esc(nx.it.rirText)}` : ''}</span></div><button type="button" class="btn primary" id="unxGo">${nx.n > 1 || data[0].v > 0 ? 'Continue' : 'Start'}</button>`
+        : `<div class="unx"><small>${rec.workoutDone || data[0].v >= 1 ? 'Session done' : 'Nothing left here'}</small><b>${rec.workoutDone || data[0].v >= 1 ? 'Great work today' : 'All caught up'}</b><span>${esc(coachLine(data))}</span></div>`}</div>`;
+    if (!ringsShown && !reduced()) { box.classList.add('ringin'); ringsShown = true; setTimeout(() => box.classList.remove('ringin'), 900); }
+    if ($('unxGo')) $('unxGo').onclick = () => { GB.showTab('workout'); focus.start(nx.idx); };
+  }
+  function coachLine(d) {
+    if (d[1].v < 1 && d[1].sub !== 'None today') return 'Finish your back and core sets at home. Small daily work adds up.';
+    if (d[2].v < 1) return 'Top up your water and get a walk in to close the last ring.';
+    return 'Every ring closed. Recover well and sleep early.';
+  }
+
+  const TILES = [
+    ['times', 'Times', c => { const r = dayRec(c.date), m = GB.insights.minutesBetween(r.workoutStart, r.workoutEnd); return m != null ? `${m} min` : r.workoutStart ? 'Started' : 'Add'; }],
+    ['steps', 'Steps', c => { const v = +dayRec(c.date).steps; return v ? v.toLocaleString() : 'Add'; }],
+    ['water', 'Water', c => `${((+dayRec(c.date).waterMl || 0) / 1000).toFixed(2)} L`],
+    ['sleep', 'Sleep', c => { const r = dayRec(c.date), m = GB.insights.minutesBetween(r.sleepBed, r.sleepWake); return m != null ? `${Math.floor(m / 60)} h ${m % 60}` : 'Add'; }],
+    ['habits', 'Habits', c => { const h = dayRec(c.date).habits || {}; return `${Object.values(h).filter(Boolean).length} of ${GB.insights.HABITS.length}`; }]
+  ];
+  let openTrack = null;
+  function renderTiles() {
+    const box = $('todayTiles'); if (!box) return;
+    const c = GB.ctx();
+    box.innerHTML = TILES.map(([k, l, f]) => `<button type="button" class="tile ${openTrack === k ? 'active' : ''}" data-tile="${k}" aria-expanded="${openTrack === k}"><small>${l}</small><b>${esc(f(c))}</b></button>`).join('')
+      + `<button type="button" class="tile add" id="tileWater" aria-label="Add a glass of water (250 ml)"><small>Glass</small><b>+250</b></button>`;
+    $$('[data-tile]', box).forEach(b => b.onclick = () => { openTrack = openTrack === b.dataset.tile ? null : b.dataset.tile; paintTrack(true); renderTiles(); });
+    $('tileWater').onclick = () => { $('waterPlus').click(); renderTiles(); renderRings(); };
+    paintTrack(false);
+  }
+  function paintTrack(scroll) {
+    $$('#today .trackcard').forEach(card => card.classList.toggle('open', card.dataset.track === openTrack));
+    if (scroll && openTrack) { const first = document.querySelector(`#today .trackcard[data-track="${openTrack}"]`); if (first) first.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' }); }
+  }
+
+  function renderBackup() {
+    const box = $('todayBackup'); if (!box) return;
+    const st = S(), s = st.settings, today = GB.today();
+    const hasData = Object.keys(st.logs || {}).length || (st.measurements || []).length || Object.keys(st.days || {}).length;
+    const age = s.lastBackupAt ? Math.floor((Date.now() - Date.parse(s.lastBackupAt)) / 86400000) : null;
+    const due = hasData && (age == null || age >= 7) && !(s.backupSnooze && s.backupSnooze > today);
+    if (!due) { box.innerHTML = ''; return; }
+    box.innerHTML = `<div class="card backupcard"><div class="cktext"><b>Keep your progress safe</b><span>${age == null ? 'Your training lives only on this phone. Save a backup file now.' : `Your last backup was ${age} days ago. Save a fresh one.`}</span></div>
+      <div class="btnrow"><button type="button" class="btn primary" id="bkNow">Save backup</button><button type="button" class="btn" id="bkLater">Later</button></div></div>`;
+    $('bkNow').onclick = async () => { await GB.progressUI.exportBackup(); GB.toast('Backup saved'); renderBackup(); };
+    $('bkLater').onclick = () => { s.backupSnooze = GB.insights.addDays(today, 2); GB.store.save(); renderBackup(); };
+  }
+
+  function todayRefresh() { renderRings(); renderTiles(); renderBackup(); }
+
+  /* ---------------- Screen wake lock during workouts ---------------- */
+  let wl = null;
+  async function wake() {
+    const want = document.visibilityState === 'visible' && $('workout').classList.contains('active') && S().settings.wakeWorkout !== false && 'wakeLock' in navigator;
+    try {
+      if (want && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); }
+      else if (!want && wl) { const w = wl; wl = null; await w.release(); }
+    } catch (e) { wl = null; }
+  }
+
+  /* ---------------- Focus mode: one exercise per screen ---------------- */
+  const focus = {
+    on: false, k: 0,
+    cards() { return $$('#exerciseList > .card.ex:not(.skippedcard)'); },
+    start(idx) {
+      this.on = true; document.body.classList.add('focusmode');
+      const cards = this.cards();
+      let k = idx != null ? cards.findIndex(c => c.id === 'ex-' + idx) : -1;
+      if (k < 0) k = cards.findIndex(c => !$$('.setrow:not(.hdr)', c).every(r => r.classList.contains('done')));
+      this.k = Math.max(0, k); this.paint(0); buzz(8);
+    },
+    stop() { this.on = false; document.body.classList.remove('focusmode'); $$('#exerciseList .fcur').forEach(c => c.classList.remove('fcur')); $('focusBar').innerHTML = ''; },
+    go(d) { const n = this.cards().length; if (!n) return; const k = Math.max(0, Math.min(n - 1, this.k + d)); if (k === this.k) return; this.k = k; this.paint(d); buzz(6); },
+    paint(dir) {
+      if (!this.on) return;
+      const cards = this.cards(); if (!cards.length) { this.stop(); return; }
+      this.k = Math.min(this.k, cards.length - 1);
+      cards.forEach((c, i) => c.classList.toggle('fcur', i === this.k));
+      const cur = cards[this.k];
+      if (dir && !reduced()) { cur.classList.remove('fin', 'finl'); void cur.offsetWidth; cur.classList.add(dir > 0 ? 'fin' : 'finl'); }
+      const done = $$('.setrow:not(.hdr)', cur).every(r => r.classList.contains('done'));
+      $('focusBar').innerHTML = `<button type="button" class="btn" id="fPrev" ${this.k ? '' : 'disabled'} aria-label="Previous exercise">‹</button>
+        <span class="fpos"><b>${this.k + 1} of ${cards.length}</b><small>${esc(cur.querySelector('h3').textContent)}</small></span>
+        <button type="button" class="btn ${done && this.k < cards.length - 1 ? 'primary' : ''}" id="fNext" ${this.k < cards.length - 1 ? '' : 'disabled'} aria-label="Next exercise">›</button>
+        <button type="button" class="btn" id="fExit">List</button>`;
+      $('fPrev').onclick = () => this.go(-1); $('fNext').onclick = () => this.go(1); $('fExit').onclick = () => this.stop();
+      window.scrollTo({ top: Math.max(0, cur.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--headh')) || 70) - 12), behavior: 'auto' });
+    }
+  };
+  function swipe() {
+    let x0 = null, y0 = null, t0 = 0;
+    const list = $('exerciseList');
+    list.addEventListener('touchstart', e => { if (!focus.on || e.touches.length > 1 || e.target.closest('input,select,textarea,.timer')) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+    list.addEventListener('touchend', e => {
+      if (x0 == null || !focus.on) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0, v = Math.abs(dx) / Math.max(1, Date.now() - t0);
+      if (Math.abs(dx) > Math.abs(dy) * 1.5 && (Math.abs(dx) > 70 || v > 0.5)) focus.go(dx < 0 ? 1 : -1);
+      x0 = null;
+    }, { passive: true });
+  }
+
+  /* ---------------- Personal best + celebration ---------------- */
+  let popTimer = null;
+  function best(text) {
+    const el = $('bestPop') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'bestPop', className: 'bestpop' });
+    el.setAttribute('role', 'status');
+    el.innerHTML = `<span class="bpmark">★</span><span><b>New personal best</b><small>${esc(text)}</small></span>`;
+    el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+    buzz([18, 60, 18, 60, 30]);
+    clearTimeout(popTimer); popTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+  function celebrate(c) {
+    if (!c) return;
+    let sets = 0, vol = 0, pbs = 0;
+    Object.entries(S().logs).forEach(([k, l]) => {
+      if (!l || l.date !== c.date) return;
+      (l.sets || []).forEach(s => { if (!s || !s.done) return; sets++; if (s.pb) pbs++; vol += (+s.weight || 0) * (+s.reps || 0); });
+    });
+    const r = dayRec(c.date), mins = GB.insights.minutesBetween(r.workoutStart, r.workoutEnd);
+    const el = $('celebrate');
+    const lines = ['Coach’s note: that is how bodies are rebuilt. One honest session at a time.', 'Showing up is the hardest rep. You just did it again.', 'Strong work. Eat well, drink water and sleep early tonight.'];
+    el.innerHTML = `<div class="celin" role="dialog" aria-modal="true" aria-labelledby="celT">
+      <div class="celmark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg></div>
+      <h2 id="celT">Workout complete</h2>
+      <p class="tiny">${esc(c.plan.day)} · ${esc(c.plan.title)} · Week ${c.week}</p>
+      <div class="celstats"><div><b>${sets}</b><small>sets</small></div><div><b>${Math.round(vol).toLocaleString()}</b><small>kg moved</small></div><div><b>${pbs}</b><small>new best${pbs === 1 ? '' : 's'}</small></div>${mins != null ? `<div><b>${mins}</b><small>minutes</small></div>` : ''}</div>
+      <p class="celnote">${esc(lines[(c.week + c.day) % lines.length])}</p>
+      <button type="button" class="btn primary block big" id="celDone">Done</button></div>`;
+    el.classList.add('open'); document.body.classList.add('noscroll');
+    buzz([30, 80, 30, 80, 60]);
+    const close = () => { el.classList.remove('open'); document.body.classList.remove('noscroll'); };
+    $('celDone').onclick = close; $('celDone').focus();
+    el.onclick = e => { if (e.target === el) close(); };
+  }
+
+  /* ---------------- Lock-screen rest timer (Media Session) ---------------- */
+  let silent = null, mediaId = null, notifyAsked = false;
+  function silentAudio() {
+    if (silent) return silent;
+    const rate = 3000, secs = 6, n = rate * secs, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+    const w = (o, str) => { for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+    silent = new Audio(URL.createObjectURL(new Blob([buf], { type: 'audio/wav' })));
+    silent.loop = true; silent.volume = 0.01; silent.setAttribute('playsinline', '');
+    return silent;
+  }
+  function exName(id) { const e = GB.program.EX[id]; return e ? e.name : 'Rest'; }
+  function media(id, t) {
+    if (!('mediaSession' in navigator) || S().settings.lockTimer === false) return;
+    const ms = navigator.mediaSession;
+    if (t && t.running) {
+      const a = silentAudio();
+      if (a.paused) a.play().catch(() => {});
+      if (mediaId !== id) {
+        mediaId = id;
+        ms.setActionHandler('pause', () => { GB.timer.pause(id); a.pause(); });
+        ms.setActionHandler('play', () => { GB.timer.start(id); a.play().catch(() => {}); });
+        try { ms.setActionHandler('stop', () => { GB.timer.reset(id); a.pause(); }); } catch (e) { /* not supported */ }
+      }
+      const left = Math.ceil(t.remaining);
+      ms.metadata = new MediaMetadata({ title: `Rest ${GB.timer.fmt(left)}`, artist: `Next: ${exName(id)}`, album: 'RE-BUILT AT 40', artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] });
+      ms.playbackState = 'playing';
+      try { ms.setPositionState({ duration: Math.max(1, t.duration), position: Math.max(0, Math.min(t.duration, t.duration - t.remaining)), playbackRate: 1 }); } catch (e) { /* ignore */ }
+    } else if (mediaId === id && t && !t.finished && t.remaining > 0 && t.remaining < t.duration) {
+      if (silent) silent.pause();
+      ms.metadata = new MediaMetadata({ title: `Paused ${GB.timer.fmt(Math.ceil(t.remaining))}`, artist: `Next: ${exName(id)}`, album: 'RE-BUILT AT 40', artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] });
+      ms.playbackState = 'paused';
+    } else if (mediaId === id) {
+      if (t && t.finished) notifyDone(id);
+      mediaId = null;
+      if (silent) silent.pause();
+      ms.playbackState = 'none';
+      ms.metadata = null;
+    }
+  }
+  async function askNotify() {
+    if (!('Notification' in window)) return false;
+    if (Notification.permission === 'granted') return true;
+    if (Notification.permission === 'denied' || notifyAsked) return false;
+    notifyAsked = true;
+    try { return (await Notification.requestPermission()) === 'granted'; } catch (e) { return false; }
+  }
+  async function notifyDone(id) {
+    if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return;
+    try {
+      const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+      const opts = { body: `Next set: ${exName(id)}`, tag: 'rest', renotify: true, vibrate: [200, 100, 200], icon: 'icon-192.png', badge: 'icon-192.png' };
+      if (reg) reg.showNotification('Rest is over', opts); else new Notification('Rest is over', opts);
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------- Progress: weekly report card + trends ---------------- */
+  function weekTotals(from, to) {
+    const st = S(); let sessions = new Set(), sets = 0, vol = 0, pbs = 0, coreDays = new Set(), steps = [];
+    Object.values(st.logs).forEach(l => {
+      if (!l || !l.date || l.date < from || l.date > to) return;
+      const done = (l.sets || []).filter(s => s && s.done);
+      if (!done.length) return;
+      sessions.add(l.date); sets += done.length;
+      done.forEach(s => { vol += (+s.weight || 0) * (+s.reps || 0); if (s.pb) pbs++; });
+    });
+    Object.entries(st.logs).forEach(([k, l]) => { const id = k.split('|')[2]; const it = GB.program.EX[id]; if (l && l.date >= from && l.date <= to && it && it.type === 'core' && (l.sets || []).some(s => s && s.done)) coreDays.add(l.date); });
+    Object.entries(st.days || {}).forEach(([d, r]) => { if (d >= from && d <= to && +r.steps) steps.push(+r.steps); if (d >= from && d <= to && r.workoutDone) sessions.add(d); });
+    return { sessions: sessions.size, sets, vol: Math.round(vol), pbs, core: coreDays.size, steps: steps.length ? Math.round(steps.reduce((a, b) => a + b, 0) / steps.length) : 0 };
+  }
+  function weekCard() {
+    const I = GB.insights, t = GB.today(), wd = (new Date().getDay() + 6) % 7;
+    const mon = I.addDays(t, -wd), lastMon = I.addDays(mon, -7), lastSun = I.addDays(mon, -1);
+    const a = weekTotals(mon, t), b = weekTotals(lastMon, lastSun);
+    const row = (label, x, y, unit) => {
+      const d = x - y, cls = d > 0 ? 'up' : d < 0 ? 'down' : '';
+      return `<div class="wrrow"><span>${label}</span><b>${x.toLocaleString()}${unit || ''}</b><small class="${cls}">${y || x ? (d > 0 ? '▲ ' : d < 0 ? '▼ ' : '') + (d ? Math.abs(d).toLocaleString() : 'same') : '—'}</small></div>`;
+    };
+    const grade = Math.min(5, a.sessions) >= 4 && a.core >= 4 ? 'Excellent week' : a.sessions >= 3 ? 'Solid week' : a.sessions ? 'Building momentum' : 'Fresh start';
+    return `<div class="card weekreport"><div class="wrhead"><div><small>This week vs last week</small><h2>${grade}</h2></div><span class="wrdate">${esc(GB.fmtDate(mon, { day: 'numeric', month: 'short' }))} – today</span></div>
+      ${row('Training days', a.sessions, b.sessions)}${row('Sets done', a.sets, b.sets)}${row('Weight moved', a.vol, b.vol, ' kg')}${row('New bests', a.pbs, b.pbs)}${row('Back & core days', a.core, b.core)}${row('Average steps', a.steps, b.steps)}</div>`;
+  }
+  function spark(vals) {
+    const w = 120, h = 36, min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
+    const pts = vals.map((v, i) => [vals.length === 1 ? w : i * w / (vals.length - 1), h - 4 - (v - min) / span * (h - 8)]);
+    return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}"/><circle cx="${pts[pts.length - 1][0].toFixed(1)}" cy="${pts[pts.length - 1][1].toFixed(1)}" r="3.5"/></svg>`;
+  }
+  function trendsCard() {
+    const st = S(), EX = GB.program.EX;
+    const rows = Object.entries(st.history || {}).map(([id, hs]) => {
+      const ex = EX[id]; if (!ex || ex.mode !== 'load') return null;
+      const tops = hs.map(h => Math.max(0, ...(h.sets || []).filter(s => s && s.done).map(s => +s.weight || 0))).filter(v => v > 0);
+      return tops.length ? { id, name: ex.name, tops, last: tops[tops.length - 1], first: tops[0] } : null;
+    }).filter(Boolean).sort((a, b) => b.tops.length - a.tops.length || b.last - a.last).slice(0, 5);
+    if (!rows.length) return '';
+    return `<div class="card trends"><h2>Best-lift trends</h2><p class="tiny">Heaviest working set each session. Up and to the right is the goal.</p>
+      ${rows.map(r => { const d = r.last - r.first; return `<div class="trrow"><span class="trname"><b>${esc(r.name)}</b><small>${r.tops.length} session${r.tops.length === 1 ? '' : 's'}</small></span>${spark(r.tops)}<span class="trval"><b>${GB.fmtNum(r.last, 2)} kg</b><small class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '+' : ''}${d ? GB.fmtNum(d, 2) + ' kg' : 'steady'}</small></span></div>`; }).join('')}</div>`;
+  }
+
+  /* ---------------- Before / after slider ---------------- */
+  async function compare() {
+    const list = (await GB.photos.list()).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    if (list.length < 2) { GB.toast('Take at least two photos to compare'); return; }
+    let A = list[0], B = list[list.length - 1];
+    const opt = sel => list.map(p => `<option value="${esc(p.id)}" ${p.id === sel.id ? 'selected' : ''}>${esc(GB.fmtDate(p.date))}</option>`).join('');
+    GB.openSheet(`<h2>Before and after</h2><div class="cmpwrap" id="cmpWrap"><img id="cmpA" alt="Before"><div class="cmptop" id="cmpTop"><img id="cmpB" alt="After"></div><div class="cmpline" id="cmpLine"><i></i></div><span class="cmptag l">Before</span><span class="cmptag r">After</span></div>
+      <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Drag to compare" class="cmprange">
+      <div class="row"><div><label for="cmpSelA">Before</label><select id="cmpSelA">${opt(A)}</select></div><div><label for="cmpSelB">After</label><select id="cmpSelB">${opt(B)}</select></div></div>`, { tall: true });
+    const paint = () => {
+      $('cmpA').src = GB.photos.url(A); $('cmpB').src = GB.photos.url(B);
+      const v = +$('cmpRange').value;
+      $('cmpTop').style.clipPath = `inset(0 0 0 ${v}%)`; $('cmpLine').style.left = v + '%';
+    };
+    $('cmpRange').oninput = paint;
+    $('cmpSelA').onchange = () => { A = list.find(p => p.id === $('cmpSelA').value) || A; paint(); };
+    $('cmpSelB').onchange = () => { B = list.find(p => p.id === $('cmpSelB').value) || B; paint(); };
+    const wrap = $('cmpWrap');
+    wrap.addEventListener('pointerdown', e => {
+      wrap.setPointerCapture(e.pointerId);
+      const move = ev => { const r = wrap.getBoundingClientRect(); $('cmpRange').value = Math.max(0, Math.min(100, (ev.clientX - r.left) / r.width * 100)); paint(); };
+      move(e); wrap.onpointermove = move; wrap.onpointerup = () => { wrap.onpointermove = null; };
+    });
+    paint();
+  }
+
+  function init() {
+    header();
+    swipe();
+    document.addEventListener('visibilitychange', wake);
+    const show = GB.showTab;
+    GB.showTab = function (name, fromHash) { if (name !== 'workout' && focus.on) focus.stop(); show(name, fromHash); wake(); };
+    GB.on('workout-rendered', () => { if (focus.on) focus.paint(0); });
+    GB.on('timer-tick', p => p && media(p.id, p.t));
+    GB.on('day-changed', () => { if ($('today').classList.contains('active')) todayRefresh(); });
+    wake();
+  }
+
+  GB.premium = { init, todayRefresh, renderRings, renderTiles, best, celebrate, wake, askNotify, focus, weekCard, trendsCard, compare, ringData,
+    showAllTrack: () => document.body.classList.add('trackall') };
+})(window.GB = window.GB || {});
+
 /* ---- photos.js ---- */
 /* ==========================================================================
    GYM BROS · Progress photos
@@ -7734,6 +8405,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
       <div class="tiny" id="phMsg" style="margin-top:8px" role="status"></div>
       ${list.length ? `<div class="phgrid">${list.map(p => `<button type="button" class="phthumb" data-ph="${esc(p.id)}" aria-label="Open photo from ${esc(GB.fmtDate(p.date))}"><img src="${esc(GB.photos.url(p))}" alt="" loading="lazy" decoding="async"><span>${esc(GB.fmtDate(p.date, { day: 'numeric', month: 'short' }))}</span></button>`).join('')}</div>`
         : '<div class="note" style="margin-top:12px">No photos yet. Take your first selfie: it becomes your start screen and screen saver.</div>'}
+      ${list.length >= 2 ? '<button type="button" class="btn block" id="phCompare" style="margin-top:12px">Before and after</button>' : ''}
       <hr class="divider">
       <label class="switch">Show my photos as a slideshow when the app opens<input type="checkbox" id="phStart" ${s.slideshowStart ? 'checked' : ''}></label>
       <label class="switch">Screen saver after 60 seconds without a touch<input type="checkbox" id="phSaver" ${s.saver ? 'checked' : ''}></label>
@@ -7762,6 +8434,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     el.querySelectorAll('[data-ph]').forEach(b => b.onclick = () => viewer(b.dataset.ph));
     $('phStart').onchange = () => { s.slideshowStart = $('phStart').checked; GB.store.save(); };
     $('phSaver').onchange = () => { s.saver = $('phSaver').checked; GB.store.save(); GB.saver.arm(); };
+    if ($('phCompare')) $('phCompare').onclick = () => GB.premium.compare();
     $('phPlay').onclick = () => GB.saver.show('play');
     $('phExport').onclick = exportPhotos;
     $('phImport').onchange = async e => {
@@ -8110,6 +8783,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     GB.today_.init();
     GB.workout.init();
     GB.progressUI.init();
+    if (GB.premium) GB.premium.init();
     const h = location.hash.slice(1);
     GB.showTab(TABS.includes(h) ? h : 'today', true);
     GB.onboard.check();
@@ -8166,5 +8840,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
 })(window.GB = window.GB || {});
 
 </script>
+<div class="celebrate" id="celebrate" aria-hidden="true"></div>
+<div class="focusbar" id="focusBar" aria-hidden="true"></div>
 </body>
 </html>
