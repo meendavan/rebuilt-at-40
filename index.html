@@ -105,7 +105,7 @@ main { max-width: 760px; margin: 0 auto; padding: 20px 14px 80px; }
 
 /* ---------- Controls ---------- */
 label { display: block; font-size: 14px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
-input[type=text], input[type=number], input[type=date], input[type=url], input[type=email], input[type=search], select, textarea {
+input[type=text], input[type=password], input[type=number], input[type=date], input[type=url], input[type=email], input[type=search], select, textarea {
   width: 100%; min-height: 50px; border-radius: var(--r2); border: 1px solid var(--line2); background: var(--surface2); color: var(--ink);
   padding: 11px 13px; font-size: 17px; outline: none;
 }
@@ -974,7 +974,7 @@ h3 { font-size: 19px; }
 .kicker, .sectionlabel { font-size: 14px; letter-spacing: .1em; }
 .sectionlabel { margin: 30px 6px 14px; }
 label { font-size: 15.5px; margin: 0 0 8px; letter-spacing: .01em; }
-input[type=text], input[type=number], input[type=date], input[type=url], input[type=email], input[type=search], input[type=time], select, textarea { min-height: 56px; font-size: 18px; padding: 13px 16px; border-radius: 16px; }
+input[type=text], input[type=password], input[type=number], input[type=date], input[type=url], input[type=email], input[type=search], input[type=time], select, textarea { min-height: 56px; font-size: 18px; padding: 13px 16px; border-radius: 16px; }
 .row, .mgrid { gap: 16px 14px; }
 .mgrid label input { margin-top: 8px; }
 .btn { min-height: 52px; font-size: 17px; padding-inline: 20px; }
@@ -1351,6 +1351,49 @@ body.focusmode main { padding-bottom: calc(var(--tabh) + 110px + env(safe-area-i
 .bestpop { width: min(92vw, 420px); max-width: none; }
 body.focusmode .toast { bottom: calc(var(--tabh) + 92px + env(safe-area-inset-bottom)); }
 
+/* ===== Owner sign-in and guest view-only mode ===== */
+#authGate { position: fixed; inset: 0; z-index: 120; display: none; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg); background-image: radial-gradient(110% 55% at 50% -8%, #2a2019 0%, rgba(14, 16, 18, 0) 62%);
+  padding: calc(28px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom)); }
+#authGate.open { display: block; animation: obIn 320ms var(--ease-out); }
+html.authing, html.authing body { overflow: hidden; }
+html.authing .apphead, html.authing main, html.authing .tabs { visibility: hidden; }
+.authwrap { max-width: 440px; min-height: 100%; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.authbrand { display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: .05em; }
+.authbrand .brandmark svg { width: 30px; height: 30px; }
+.authlede { text-align: center; color: var(--muted); margin: -4px 0 6px; font-size: 15px; }
+.authcard { margin: 0; }
+.authcard h2 { margin-bottom: 10px; }
+.authcard input { font-size: 18px; letter-spacing: .02em; }
+.authcard #authCode { letter-spacing: .3em; }
+.authmsg { min-height: 22px; margin: 10px 0 8px; font-size: 14px; color: #f0a39a; }
+.authcard.shake { animation: authShake 360ms var(--ease-out); }
+@keyframes authShake { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } 100% { transform: none; } }
+.author { display: flex; align-items: center; gap: 12px; color: var(--slate); font-size: 13px; text-transform: uppercase; letter-spacing: .14em; }
+.author::before, .author::after { content: ""; flex: 1; height: 1px; background: var(--line2); }
+.btn.authguest { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; min-height: 64px; text-align: center; }
+.btn.authguest b { font-size: 17px; }
+.btn.authguest span { font-size: 13px; color: var(--muted); font-weight: 500; }
+.authnote { text-align: center; margin: 0; }
+@media (prefers-reduced-motion: reduce) { #authGate.open, .authcard.shake { animation: none; } }
+
+.rolebadge { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap;
+  border: 1px solid rgba(238, 122, 46, .45); background: rgba(238, 122, 46, .12); color: #ffb178; letter-spacing: .01em; }
+.rolebadge.owner { border-color: var(--line2); background: rgba(255, 255, 255, .04); color: var(--ink); }
+.rolebadge svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.rolebadge:active { transform: scale(.97); }
+html.guest .savestate { display: none; }
+@media (max-width: 430px) { .rolebadge.owner span { display: none; } .rolebadge.owner { width: 32px; padding: 0; justify-content: center; } }
+@media (max-width: 360px) { .rolebadge span { display: none; } .rolebadge { padding: 0 9px; } }
+body.slimhead .rolebadge { height: 28px; }
+
+/* Guest: controls that would change something look locked but stay readable. */
+html.guest .gb-locked { cursor: not-allowed; }
+html.guest .btn.gb-locked, html.guest button.gb-locked, html.guest label.gb-locked.btn { opacity: .5; filter: saturate(.55); box-shadow: none; }
+html.guest input.gb-locked, html.guest textarea.gb-locked, html.guest select.gb-locked { opacity: 1; -webkit-text-fill-color: currentColor; color: var(--ink); background-color: rgba(255, 255, 255, .02); border-style: dashed; }
+html.guest input[type="checkbox"].gb-locked, html.guest input[type="radio"].gb-locked { opacity: .85; }
+html.guest .linkbtn.gb-locked { opacity: .45; }
+
 </style>
 </head>
 <body>
@@ -1654,6 +1697,280 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
   });
 
   GB.uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+})(window.GB = window.GB || {});
+
+/* ---- auth.js ---- */
+/* ==========================================================================
+   RE-BUILT AT 40 · Owner sign-in and guest (view-only) mode
+   - On opening, a sign-in screen asks for the owner's user name and code,
+     or lets anyone continue as a guest.
+   - Owner: full access to everything the app allows. Stays signed in on
+     that phone until "Sign out" (Settings or the header badge).
+   - Guest: strictly view-only. The guest sees a built-in sample person
+     (GB.demo) held in memory only; nothing is ever written to the phone's
+     storage, the owner's data, photos and videos are never opened, and
+     every control that changes data is locked by one capture-phase guard
+     (fail-closed: only controls on the NAV list below can be used).
+   NOTE: this is a soft lock for a demo. The app runs entirely on the
+   phone, so a technical person could read or change the code. The code is
+   stored only as a SHA-256 hash, never as plain text.
+   ========================================================================== */
+(function (GB) {
+  'use strict';
+
+  /* ---------- SHA-256 (small pure-JS version: works from a file, offline) ---------- */
+  function sha256(str) {
+    const K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+    const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const bytes = Array.from(new TextEncoder().encode(str));
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    for (let i = 7; i >= 0; i--) bytes.push(i >= 4 ? 0 : (bitLen >>> (i * 8)) & 0xff);
+    const W = new Array(64), rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let o = 0; o < bytes.length; o += 64) {
+      for (let t = 0; t < 16; t++) W[t] = (bytes[o + t * 4] << 24) | (bytes[o + t * 4 + 1] << 16) | (bytes[o + t * 4 + 2] << 8) | bytes[o + t * 4 + 3];
+      for (let t = 16; t < 64; t++) {
+        const s0 = rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3), s1 = rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let t = 0; t < 64; t++) {
+        const t1 = (h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + W[t]) | 0;
+        const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  }
+
+  // sha256('rebuilt-at-40|owner|' + lower-case user name + '|' + code). The code itself is not in this file.
+  const OWNER_HASH = 'c7026496a9dc3599afe1479b3b827f33bc043982f76c2e2e334074b1a9174719';
+  const OWNER_NAME = 'Sanjeev';
+  const LS_OWNER = 'rebuilt_owner_session';   // holds the hash while the owner is signed in on this phone
+  const SS_GUEST = 'rebuilt_guest_session';   // this browser tab chose guest (cleared when the app is closed)
+  const keyFor = (name, code) => sha256('rebuilt-at-40|owner|' + String(name || '').trim().toLowerCase() + '|' + String(code || '').trim());
+
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* blocked */ } }, del: k => { try { localStorage.removeItem(k); } catch (e) { /* blocked */ } } };
+  const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* blocked */ } }, del: k => { try { sessionStorage.removeItem(k); } catch (e) { /* blocked */ } } };
+
+  let role = ls.get(LS_OWNER) === OWNER_HASH ? 'owner' : ss.get(SS_GUEST) ? 'guest' : null;
+
+  /* ---------- Sign-in screen ---------- */
+  const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26h6v12H8zM50 26h6v12h-6zM14 20h7v24h-7zM43 20h7v24h-7zM21 30h22v4H21z" fill="currentColor"/></svg>';
+  let fails = 0, waitUntil = 0;
+
+  function gateHtml() {
+    return `<div class="authwrap">
+      <div class="authbrand"><span class="brandmark">${LOGO}</span><span class="brandword">RE-BUILT <em>AT 40</em></span></div>
+      <p class="authlede">Training, progress and nutrition, all in one place.</p>
+      <form class="card authcard" id="authForm" autocomplete="off" novalidate>
+        <h2>Owner sign-in</h2>
+        <label for="authName">User name</label>
+        <input id="authName" type="text" autocomplete="username" autocapitalize="words" spellcheck="false" placeholder="User name">
+        <label for="authCode" style="margin-top:12px">Login code</label>
+        <input id="authCode" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
+        <p class="authmsg" id="authMsg" role="alert" aria-live="assertive"></p>
+        <button type="submit" class="btn primary block" id="authGo">Sign in</button>
+      </form>
+      <div class="author"><span>or</span></div>
+      <button type="button" class="btn block authguest" id="authGuest"><b>Continue as guest</b><span>View only. Look around every screen with sample data.</span></button>
+      <p class="tiny authnote">Guests can look at everything but can’t change, log or delete anything.</p>
+    </div>`;
+  }
+
+  /** Show the sign-in screen. Resolves once the person signs in or continues as guest. */
+  function gate() {
+    if (role) return Promise.resolve(role);
+    return new Promise(resolve => {
+      let el = document.getElementById('authGate');
+      if (!el) { el = document.createElement('div'); el.id = 'authGate'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Sign in'); document.body.appendChild(el); }
+      el.innerHTML = gateHtml();
+      el.classList.add('open');
+      document.documentElement.classList.add('authing');
+      const msg = el.querySelector('#authMsg');
+      const done = r => {
+        role = r;
+        el.classList.remove('open'); el.innerHTML = '';
+        document.documentElement.classList.remove('authing');
+        resolve(r);
+      };
+      el.querySelector('#authForm').onsubmit = e => {
+        e.preventDefault();
+        const now = Date.now();
+        if (now < waitUntil) { msg.textContent = `Too many tries. Please wait ${Math.ceil((waitUntil - now) / 1000)} seconds.`; return; }
+        const name = el.querySelector('#authName').value, code = el.querySelector('#authCode').value;
+        if (!name.trim() || !code.trim()) { msg.textContent = 'Enter your user name and login code.'; return; }
+        const k = keyFor(name, code);
+        if (k === OWNER_HASH) { ls.set(LS_OWNER, k); ss.del(SS_GUEST); done('owner'); return; }
+        fails++;
+        el.querySelector('#authCode').value = '';
+        if (fails >= 5) { fails = 0; waitUntil = now + 30000; msg.textContent = 'That is not right. Too many tries, please wait 30 seconds.'; }
+        else msg.textContent = 'That user name or code is not right. Try again, or continue as a guest.';
+        const card = el.querySelector('.authcard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      };
+      el.querySelector('#authGuest').onclick = () => { ss.set(SS_GUEST, '1'); done('guest'); };
+      setTimeout(() => { const n = el.querySelector('#authName'); if (n && matchMedia('(pointer: fine)').matches) n.focus(); }, 60);
+    });
+  }
+
+  /** Back to the sign-in screen (owner signs out, or guest wants to sign in). */
+  async function signOut() {
+    if (role === 'owner') {
+      const ok = await GB.confirm('Sign out?', 'Your data stays safe on this phone. Anyone using the app after this sees it as a guest, with sample data and no changes allowed.', 'Sign out');
+      if (!ok) return;
+      try { GB.store.flush(); } catch (e) { /* ignore */ }
+    }
+    ls.del(LS_OWNER); ss.del(SS_GUEST);
+    // Keep `role` as it is until the page reloads, so a guest's sample data can never be saved over the owner's.
+    // Let the closing dialog's Back step settle first, then reopen at the sign-in screen.
+    setTimeout(() => {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sandboxed */ }
+      location.reload();
+    }, 400);
+  }
+
+  /* ---------- Guest guard: fail-closed lock on every control that changes data ---------- */
+  // Controls a guest may use: moving around, opening and closing, filtering, reading, demo timers and exports of the sample data.
+  const NAV = [
+    '.tabs button', '#openSettings', '#roleBadge', '#progressNav button', '#guideSeg button', '#sheetClose', '#dialogButtons button', '#celDone',
+    'summary', 'a[href]', '#authGate *',
+    // Today
+    '#dayPicker button', '#weekSelect', '#sessionDate', '#todayLoc button', '#backToday', '#openWorkout', '#unxGo', '[data-tile]', '[data-guide]',
+    // Workout
+    '#workoutTypes [data-wt]', '#typeWeek [data-twday]', '#typeExcel', '#locationSeg button', '#toOtherPlace', '#focusGo', '#fPrev', '#fNext', '#fExit',
+    '[data-jump]', '#toProgress', '#toSummary', '#toTopSummary', '[data-act="view"]', '[data-act="video"]',
+    '[data-act="t-toggle"]', '[data-act="t-reset"]', '[data-act="t-test"]', '[data-act="tb-toggle"]', '[data-act="tb-reset"]',
+    // Program
+    '#wkPrev', '#wkNext', '#wkCur', '[data-open-w]', '[data-week]',
+    // Progress
+    '#sumToday', '#sumDate', '[data-date]', '#histMore', '#sumExcel', '#sxSearch', '#mMetric', '#cMetric', '#cWeek', '[data-chart]',
+    '[data-hhabit]', '[data-hmon]', '[data-hdate]', '#setBack', '#pSettings', '#authSignOut', '#authSignIn', '#phCompare', '#phPlay', '[data-ph]', '#cmpRange', '#cmpSelA', '#cmpSelB', '#sTest',
+    // Guide
+    '#libSearch', '#libGroup', '#libType', '#libLevel', '#libWhere [data-where]', '[data-lib-open]', '#coachStart', '#coachBack', '#coachNext', '[data-target]', '#grWhich button', '#grCopy'
+  ].join(',');
+  const INTERACTIVE = 'button, a[href], input, select, textarea, label, summary, [role="button"], [role="radio"], [role="switch"], [role="tab"], [role="checkbox"], [data-act], [contenteditable="true"]';
+  const FIELD = 'input, select, textarea';
+
+  const allowed = el => {
+    if (el.matches(NAV)) return true;
+    if (el.tagName === 'LABEL') {
+      const c = el.htmlFor ? document.getElementById(el.htmlFor) : el.querySelector(FIELD);
+      return !c || c.matches(NAV);   // a plain caption label, or the label of an allowed field
+    }
+    return false;
+  };
+  let lastToast = 0;
+  const tell = () => {
+    const now = Date.now(); if (now - lastToast < 1200) return; lastToast = now;
+    GB.toast('View only. Sign in as the owner to make changes.');
+  };
+  function block(e) {
+    e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+  }
+  function onClick(e) {
+    const t = e.target && e.target.closest ? e.target.closest(INTERACTIVE) : null;
+    if (!t || allowed(t)) return;
+    block(e); if (e.type === 'click') tell();
+  }
+  function onField(e) {
+    const t = e.target;
+    if (!t || !t.matches || !t.matches(FIELD) || t.matches(NAV)) return;
+    block(e);
+  }
+  function onKey(e) {
+    const t = e.target;
+    if (!t || !t.matches || !t.matches(FIELD) || t.matches(NAV)) return;
+    if (['Tab', 'Escape'].includes(e.key) || e.key.startsWith('Arrow')) return;
+    block(e);
+  }
+  function onSubmit(e) {
+    const f = e.target; if (f && f.closest && f.closest('#authGate')) return;
+    block(e);
+  }
+  /** Lock the look of fields and buttons a guest cannot use (the guard does the real work). */
+  function mark(root) {
+    const scope = root && root.querySelectorAll ? root : document;
+    const list = scope.querySelectorAll ? Array.from(scope.querySelectorAll(INTERACTIVE)) : [];
+    if (root && root.matches && root.matches(INTERACTIVE)) list.push(root);
+    list.forEach(el => {
+      if (el.closest('#authGate')) return;
+      if (allowed(el)) return;
+      el.classList.add('gb-locked');
+      if (el.matches('input, textarea')) {
+        if (['checkbox', 'radio', 'file', 'range', 'color'].includes(el.type)) el.disabled = true; else el.readOnly = true;
+        el.setAttribute('aria-readonly', 'true');
+      } else if (el.tagName === 'SELECT') el.disabled = true;
+      else el.setAttribute('aria-disabled', 'true');
+    });
+  }
+  function installGuard() {
+    window.addEventListener('click', onClick, true);
+    window.addEventListener('dblclick', onClick, true);
+    ['input', 'change', 'beforeinput', 'paste', 'drop', 'cut'].forEach(t => window.addEventListener(t, onField, true));
+    window.addEventListener('keydown', onKey, true);
+    window.addEventListener('submit', onSubmit, true);
+    mark(document);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) mark(n); }))).observe(document.body, { childList: true, subtree: true });
+  }
+
+  function decorate() {
+    document.documentElement.classList.toggle('guest', role === 'guest');
+    document.documentElement.classList.toggle('owner', role === 'owner');
+    const right = document.querySelector('.headright');
+    if (right && !document.getElementById('roleBadge')) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'roleBadge'; b.className = 'rolebadge ' + role;
+      b.innerHTML = role === 'guest'
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>Guest</span>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg><span>' + OWNER_NAME + '</span>';
+      b.setAttribute('aria-label', role === 'guest' ? 'Guest, view only. Tap to sign in as the owner.' : 'Signed in as ' + OWNER_NAME + '. Tap to sign out.');
+      b.onclick = () => role === 'guest' ? signIn() : signOut();
+      right.insertBefore(b, right.firstChild);
+    }
+  }
+  async function signIn() {
+    const ok = await GB.confirm('Sign in as the owner?', 'You’ll go to the sign-in screen. Guests only see sample data.', 'Go to sign-in');
+    if (ok) signOut();
+  }
+
+  /** Settings card: who is signed in, and the sign-out / sign-in button. */
+  function card() {
+    return role === 'owner'
+      ? `<div class="card" id="authCard"><div class="cardhead"><h2>Account</h2><span class="tiny">Owner</span></div>
+          <p class="small">Signed in as <b>${OWNER_NAME}</b> with full access. You stay signed in on this phone until you sign out.</p>
+          <p class="tiny">Showing the app to someone? Sign out first: they get a view-only guest version with sample data, and can’t see or change yours.</p>
+          <button type="button" class="btn block" id="authSignOut">Sign out</button></div>`
+      : `<div class="card" id="authCard"><div class="cardhead"><h2>Account</h2><span class="tiny">Guest</span></div>
+          <p class="small">You’re looking around as a <b>guest</b>. Everything shown is sample data, and nothing can be changed.</p>
+          <button type="button" class="btn primary block" id="authSignIn">Owner sign-in</button></div>`;
+  }
+  function bindCard() {
+    const o = document.getElementById('authSignOut'); if (o) o.onclick = signOut;
+    const i = document.getElementById('authSignIn'); if (i) i.onclick = signIn;
+  }
+
+  async function start() {
+    await gate();
+    decorate();
+    if (role === 'guest') installGuard();
+    return role;
+  }
+
+  // A page brought back from the browser's back-forward cache may belong to the other role: reload it.
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+
+  GB.auth = {
+    start, gate, signOut, card, bindCard, sha256, keyFor,
+    get role() { return role; },
+    isGuest: () => role === 'guest',
+    isOwner: () => role === 'owner'
+  };
 })(window.GB = window.GB || {});
 
 /* ---- data-library.js ---- */
@@ -3399,7 +3716,13 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
   }
 
   /* ---------- Public API ---------------------------------------------- */
+  // Fixed when the data is loaded: a guest session stays read-only until the page reloads.
+  let guestMode = false;
+  const guest = () => guestMode || !!(GB.auth && GB.auth.isGuest());
+
   async function load() {
+    // Guest (view-only): a sample person in memory. The phone's storage is never opened or written.
+    if (guest()) { guestMode = true; state = migrate(GB.demo.build()); return state; }
     idb = await idbOpen();
     let fromLS = null, fromIDB = null;
     try { fromLS = JSON.parse(lsGet(LS_KEY) || 'null'); } catch (e) { fromLS = null; }
@@ -3421,6 +3744,7 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
   }
 
   function saveNow() {
+    if (guest()) { GB.emit('saved', true); return true; }
     state.updatedAt = new Date().toISOString();
     const json = JSON.stringify(state);
     const ok = lsSet(LS_KEY, json);
@@ -3455,12 +3779,14 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
   }
 
   function replaceState(next) {
+    if (guest()) return;
     lsSet(LS_PRE_RESTORE, JSON.stringify(state));
     state = next;
     saveNow();
   }
 
   function clearAll() {
+    if (guest()) return;
     lsSet(LS_PRE_RESTORE, JSON.stringify(state));
     const keepSettings = state.settings;
     state = defaults();
@@ -3470,6 +3796,7 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
 
   function hasPreRestore() { return !!lsGet(LS_PRE_RESTORE); }
   function undoRestore() {
+    if (guest()) return false;
     const raw = lsGet(LS_PRE_RESTORE);
     if (!raw) return false;
     const current = JSON.stringify(state);
@@ -3480,9 +3807,147 @@ GB.ANATOMY_IMAGES = {"arms": "data:image/webp;base64,UklGRkSHAABXRUJQVlA4ILBwAAC
   }
 
   GB.store = {
-    SCHEMA, load, save, saveNow, flush, exportJSON, inspectBackup, replaceState, clearAll, hasPreRestore, undoRestore, addHistory, migrate, convertLegacy,
+    SCHEMA, defaults, load, save, saveNow, flush, exportJSON, inspectBackup, replaceState, clearAll, hasPreRestore, undoRestore, addHistory, migrate, convertLegacy,
     get state() { return state; }
   };
+})(window.GB = window.GB || {});
+
+/* ---- demo.js ---- */
+/* ==========================================================================
+   RE-BUILT AT 40 · Guest sample data
+   A made-up person ("Alex") about six weeks into the programme, so a guest
+   sees every screen full: logged workouts with steady progress, steps,
+   water, sleep, habits, body measurements, weekly check-ins and a workout
+   in progress today. Built fresh in memory each time; never saved.
+   ========================================================================== */
+(function (GB) {
+  'use strict';
+
+  // Small seeded random generator so the sample looks the same every time.
+  function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  const hashId = id => Array.from(String(id)).reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const addDays = (s, n) => { const d = GB.parseDate(s); d.setDate(d.getDate() + n); return iso(d); };
+  const hm = mins => `${String(Math.floor(mins / 60) % 24).padStart(2, '0')}:${String(Math.round(mins % 60)).padStart(2, '0')}`;
+  const r2 = n => Math.round(n * 2) / 2;
+  const repsTop = reps => { const m = String(reps || '').match(/(\d+)(?:\s*[–-]\s*(\d+))?/); return m ? +(m[2] || m[1]) : 10; };
+  const repsLow = reps => { const m = String(reps || '').match(/(\d+)/); return m ? +m[1] : 8; };
+
+  /** Starting kilos for a lifting exercise (rough, believable numbers for a 44-year-old returning lifter). */
+  function baseKg(id, ex) {
+    const n = (ex.name || '').toLowerCase(), h = hashId(id) % 5;
+    if (/leg press/.test(n)) return 90 + h * 5;
+    if (/deadlift|hip thrust/.test(n)) return 40 + h * 2.5;
+    if (/squat/.test(n)) return 16 + h * 2;
+    if (/chest press|bench/.test(n)) return 40 + h * 2.5;
+    if (/row|pulldown|pull-up|pull up/.test(n)) return 37.5 + h * 2.5;
+    if (/shoulder press|overhead press/.test(n)) return 25 + h * 2.5;
+    if (/lateral|raise|fly|face pull|rear/.test(n)) return 6 + h;
+    if (/curl|triceps|pushdown|extension/.test(n)) return 10 + h * 1.5;
+    if (/calf/.test(n)) return 40 + h * 5;
+    return ex.equip === 'dumbbell' ? 10 + h * 2 : 25 + h * 2.5;
+  }
+
+  function setsFor(it, ex, weekIdx, rand, partial) {
+    const n = partial != null ? partial : it.sets;
+    const out = [];
+    const isAlt = it.section === 'catch' || it.isAlt;
+    for (let k = 0; k < n; k++) {
+      let s;
+      if (ex.walk) s = { minutes: String(25 + Math.round(rand() * 15)), km: String(Math.round((2.2 + rand() * 1.3) * 10) / 10), incline: String(2 + Math.round(rand() * 4)) };
+      else if (ex.mode === 'cardio') s = { minutes: String(18 + Math.round(rand() * 10)), level: String(5 + Math.round(rand() * 3)), rpe: String(5 + Math.round(rand() * 2)) };
+      else if (ex.mode === 'mobility') s = { minutes: String(8 + Math.round(rand() * 6)) };
+      else if (ex.mode === 'tabata') s = { reps: '8', rpe: String(7 + Math.round(rand() * 2)) };
+      else if (ex.mode === 'time') s = { reps: String(25 + weekIdx * 5 + Math.round(rand() * 5)), rir: '2' };
+      else if (ex.mode === 'load' && !ex.noKg && !isAlt) {
+        const kg = r2(baseKg(it.id, ex) * (1 + 0.035 * weekIdx));
+        const top = repsTop(it.reps), low = repsLow(it.reps);
+        s = { weight: String(kg), reps: String(Math.max(low, top - k - Math.round(rand()))), rir: String(k === n - 1 ? 1 : 2) };
+      } else s = { reps: String(Math.max(6, repsTop(it.reps) - Math.round(rand() * 2) + Math.min(4, weekIdx))) };
+      s.done = true;
+      out.push(s);
+    }
+    return out;
+  }
+
+  function build() {
+    const st = GB.store.defaults();
+    const today = GB.today(), rand = rng(20261216);
+    const wd = GB.weekdayIndex(today);
+    // Programme started on the Monday five weeks before this week, so today is in week 6.
+    const start = addDays(today, -(wd + 35));
+    Object.assign(st.profile, {
+      name: 'Alex (sample)', age: 44, sex: 'Male', height: 178, startWeight: 88.4, currentWeight: 84.1, startWaist: 101,
+      experience: 'Returning after a break', activity: 'Mostly sitting', equipment: 'Commercial gym', goal: 'Lose fat and build muscle',
+      limitations: 'None reported', setupDone: true, setupAt: start + 'T07:00:00.000Z'
+    });
+    Object.assign(st.settings, { programStart: start, v52: true, realistic45: true, slideshowStart: false, saver: false, backupSnooze: addDays(today, 30), measureSnooze: today, reportSnooze: today, offlineToldReady: true });
+
+    // Days the sample person missed, to make the calendar honest-looking.
+    const missed = new Set([addDays(start, 9), addDays(start, 22)]);
+    const weeks = 6;
+    for (let n = 0; n <= (weeks - 1) * 7 + wd; n++) {
+      const date = addDays(start, n), isToday = date === today;
+      const a = GB.program.activeFor(date, start), week = a.week, day = a.day, weekIdx = week - 1;
+      const rec = st.days[date] = {};
+      // Daily tracking (every day except today's evening items).
+      rec.steps = Math.round(6500 + rand() * 6000 + weekIdx * 250);
+      rec.waterMl = isToday ? 1250 : 1750 + Math.round(rand() * 5) * 250;
+      rec.sleepBed = hm(22 * 60 + 15 + Math.round(rand() * 60));
+      rec.sleepWake = hm(6 * 60 + Math.round(rand() * 40));
+      rec.sleepQuality = ['OK', 'Good', 'Good', 'Great'][Math.floor(rand() * 4)];
+      rec.habits = {};
+      GB.insights.HABITS.forEach(([k]) => { if (rand() < (isToday ? 0.45 : 0.8)) rec.habits[k] = true; });
+      if (missed.has(date)) { rec.note = 'Busy day at work, no training.'; continue; }
+
+      const plan = GB.program.PLAN[day] || {};
+      const gym = GB.program.session(day, week, 'GYM').filter(it => !it.optional);
+      if (!gym.length) continue;
+      const startMin = 7 * 60 + Math.round(rand() * 30);
+      rec.workoutStart = hm(startMin);
+      // Log the gym list; today only the first two exercises (a workout in progress).
+      const todo = isToday ? gym.slice(0, 2) : gym;
+      todo.forEach((it, i) => {
+        const ex = it.ex || GB.program.EX[it.id]; if (!ex) return;
+        const partial = isToday && i === 1 ? Math.max(1, it.sets - 1) : null;
+        const log = { sets: setsFor(it, ex, weekIdx, rand, partial), savedAt: `${date}T${hm(startMin + 8 + i * 9)}:00.000Z`, week, day, location: 'GYM', date };
+        st.logs[`${week}|${day}|${it.id}`] = log;
+        GB.store.addHistory(st, it.id, log, { sets: it.sets, reps: it.reps });
+      });
+      if (isToday) continue;
+      // Daily back and core at home on most days.
+      if (rand() < 0.75) {
+        GB.program.session(day, week, 'HOME').filter(it => !it.optional && it.section !== 'catch' && it.ex && !it.ex.walk && it.ex.mode !== 'load' && !st.logs[`${week}|${day}|${it.id}`]).slice(0, 4).forEach(it => {
+          const log = { sets: setsFor(it, it.ex, weekIdx, rand), savedAt: `${date}T19:30:00.000Z`, week, day, location: 'HOME', date };
+          st.logs[`${week}|${day}|${it.id}`] = log;
+          GB.store.addHistory(st, it.id, log, { sets: it.sets, reps: it.reps });
+        });
+      }
+      const mins = GB.program.estimateMinutes(day, week, 'GYM');
+      rec.workoutEnd = hm(startMin + mins);
+      if (plan.kind === 'Strength' && rand() < 0.5) { rec.saunaStart = hm(startMin + mins + 10); rec.saunaEnd = hm(startMin + mins + 25); }
+      rec.workoutDone = true; rec.workoutDoneAt = `${date}T${hm(startMin + mins)}:00.000Z`;
+    }
+    st.days[addDays(start, 15)].note = 'Felt strong today. Added 2.5 kg on the chest press.';
+    st.days[addDays(start, 30)].note = 'Slept badly, kept the weights the same.';
+
+    // Weekly body measurements and check-ins.
+    for (let w = 0; w < weeks; w++) {
+      const date = addDays(start, w * 7);
+      if (date > today) break;
+      const kg = Math.round((88.4 - w * 0.85 + (rand() - 0.5) * 0.3) * 10) / 10, waist = Math.round((101 - w * 1.1) * 10) / 10;
+      st.measurements.push({ id: 'demo-m' + w, date, notes: w === 0 ? 'Starting point' : '', values: {
+        weight: String(kg), neck: String(40 - w * 0.1), shoulders: String(118 + w * 0.3), chest: String(104 - w * 0.4), waist: String(waist),
+        hips: String(104 - w * 0.5), armL: String(34 + w * 0.15), armR: String(34.4 + w * 0.15), forearmL: '28.5', forearmR: '29',
+        thighL: String(58 - w * 0.2), thighR: String(58.3 - w * 0.2), calfL: '38', calfR: '38.2' } });
+      if (w < weeks - 1) st.checks[w + 1] = { weight: String(Math.round((kg - 0.3) * 10) / 10), waist: String(waist), steps: String(8000 + w * 350), sleep: String(Math.round((6.8 + w * 0.1) * 10) / 10), notes: ['Good start, a bit sore', 'Energy up', 'Busy week', 'Lifts going up', 'Best week so far'][w] || '', savedAt: `${addDays(start, w * 7 + 6)}T20:00:00.000Z` };
+    }
+    st.profile.currentWeight = +st.measurements[st.measurements.length - 1].values.weight;
+    st.selection = Object.assign(st.selection, { date: today, day: wd, week: 6, autoDate: '' });
+    return st;
+  }
+
+  GB.demo = { build };
 })(window.GB = window.GB || {});
 
 /* ---- progression.js ---- */
@@ -7070,6 +7535,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     const last = s.lastBackupAt ? GB.fmtDate(s.lastBackupAt.slice(0, 10)) : null;
     $('sub-settings').innerHTML = `
       <div class="setheadrow"><button type="button" class="btn small" id="setBack">‹ Profile</button><h2>Settings</h2></div>
+      ${GB.auth ? GB.auth.card() : ''}
       <div class="card offlinecard" id="offlineCard"><h2>Using the app with no internet</h2>
         <div class="offstate" id="offState"><i></i><span><b id="offTitle">Checking…</b><span class="tiny" id="offText"></span></span></div>
         <p class="tiny" style="margin:12px 0 0">Check this line is green at home before you leave for the gym. Updates download quietly whenever you have internet.</p>
@@ -7143,6 +7609,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     $('bClear').onclick = clearData;
     storageInfo();
     $('setBack').onclick = () => showSub('profile');
+    if (GB.auth) GB.auth.bindCard();
     if ($('sWake')) $('sWake').onchange = () => { s.wakeWorkout = $('sWake').checked; GB.store.save(); GB.premium && GB.premium.wake(); };
     if ($('sLock')) $('sLock').onchange = async () => {
       s.lockTimer = $('sLock').checked; GB.store.save();
@@ -8063,7 +8530,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     if (dbp) return dbp;
     dbp = new Promise(resolve => {
       try {
-        if (!window.indexedDB) return resolve(null);
+        if (!window.indexedDB || (GB.auth && GB.auth.isGuest())) return resolve(null);   // guests never see the owner's files
         const req = indexedDB.open(DB, 1);
         req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'id' }); };
         req.onsuccess = () => resolve(req.result);
@@ -8320,7 +8787,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     if (dbp) return dbp;
     dbp = new Promise(resolve => {
       try {
-        if (!window.indexedDB) return resolve(null);
+        if (!window.indexedDB || (GB.auth && GB.auth.isGuest())) return resolve(null);   // guests never see the owner's files
         const req = indexedDB.open(DB, 1);
         req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'id' }); };
         req.onsuccess = () => resolve(req.result);
@@ -8775,6 +9242,7 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
   async function boot() {
     GB.anatomy.installDefs();
     initShell();
+    await GB.auth.start();          // owner sign-in or view-only guest, before any data is opened
     await GB.store.load();
     if (GB.custom) GB.custom.register();
     // 5.0: open on the active programme day (from the start date) once per calendar day.
@@ -8790,6 +9258,8 @@ ${freeze}<sheetFormatPr defaultRowHeight="24" customHeight="1"/>${cols ? `<cols>
     GB.saver.init();
     GB.saver.startup();
     if (GB.migratedFromLegacy) GB.toast('Your earlier data was imported');
+    GB.booted = true;
+    if (GB.auth.isGuest()) setTimeout(() => GB.toast('Guest view: sample data, look around freely'), 400);
   }
 
   /* ---------- Home-screen install (web address only) ---------- */
